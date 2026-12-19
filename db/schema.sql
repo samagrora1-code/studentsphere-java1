@@ -31,6 +31,9 @@ CREATE TABLE stays (
   owner_email VARCHAR(120) NULL,
   area VARCHAR(80) NOT NULL,
   address VARCHAR(200) NULL,
+  nearby_college VARCHAR(120) NULL,
+  description VARCHAR(1000) NULL,
+  facilities VARCHAR(200) NULL,
   kind VARCHAR(20) NOT NULL,
   rent INT NOT NULL,
   lat DOUBLE NOT NULL,
@@ -38,6 +41,19 @@ CREATE TABLE stays (
   phone CHAR(10) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE stay_rooms (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  stay_id INT NOT NULL,
+  sharing INT NOT NULL,
+  rent DECIMAL(10,2) NOT NULL,
+  rooms_available INT NOT NULL DEFAULT 0,
+  room_description VARCHAR(500) NULL,
+  deposit DECIMAL(10,2) NULL,
+  deposit_refundable VARCHAR(20) NULL,
+  deposit_conditions VARCHAR(300) NULL,
+  UNIQUE KEY uq_stay_sharing (stay_id, sharing)
 );
 
 CREATE TABLE photos (

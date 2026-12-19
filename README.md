@@ -67,3 +67,13 @@ Existing databases: ALTER TABLE stays ADD COLUMN owner_email VARCHAR(120) NULL;
 Blue-and-white theme in static/style.css, logo in static/logo.svg, Lucide icons loaded from jsDelivr.
 Drop a licensed campus photo at src/main/webapp/static/img/hero-campus.jpg to replace the hero picture
 (until then a drawing is shown). Optional env var SUPPORT_EMAIL shows a contact email in the footer.
+
+## Sharing options (Stage 3)
+Each PG can offer 1, 2 and/or 3 sharing, each with its own monthly rent, security deposit (DECIMAL),
+refundable or not, optional conditions and available beds (table stay_rooms). Older PGs have no rows there, so
+their cards show the old rent with "Security deposit: Not Provided". Existing databases: run db/migration_stage3.sql
+one statement at a time.
+
+## Sharing options, final form
+Per option: monthly rent, number of rooms available, room description (required); security deposit,
+refund policy and conditions are optional. Details page: /stays/view?id=ID. Editing a PG is not supported yet.

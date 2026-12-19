@@ -5,10 +5,28 @@
   </c:if>
   <small><c:out value="${s.kind}"/></small>
   <h3><c:out value="${s.name}"/></h3>
-  <p><c:if test="${not empty s.address}"><c:out value="${s.address}"/><br></c:if><c:out value="${s.area}"/>, Bengaluru<br>
-     <c:if test="${not empty s.owner_name}">Owner: <c:out value="${s.owner_name}"/><br></c:if>
-     ₹<fmt:formatNumber value="${s.rent}"/>/month
+  <p><c:if test="${not empty s.address}"><c:out value="${s.address}"/><br></c:if><c:out value="${s.area}"/>, Bengaluru
+     <c:if test="${not empty s.nearby_college}"><br>Near <c:out value="${s.nearby_college}"/></c:if>
+     <c:if test="${not empty s.owner_name}"><br>Owner: <c:out value="${s.owner_name}"/></c:if>
      <c:if test="${not empty s.dist}"><br><b><fmt:formatNumber value="${s.dist}" maxFractionDigits="1"/> km away</b></c:if></p>
+  <div class="rooms">
+    <c:choose>
+      <c:when test="${not empty s.rooms}">
+        <c:forEach var="r" items="${s.rooms}">
+          <div class="room">
+            <b><c:out value="${r.sharing}"/> Sharing</b>
+            <span>Rent: &#8377;<fmt:formatNumber value="${r.rent}"/> / month</span>
+            <small><c:choose><c:when test="${r.rooms_available > 0}"><c:out value="${r.rooms_available}"/> room(s) available</c:when><c:otherwise>No rooms available</c:otherwise></c:choose></small>
+          </div>
+        </c:forEach>
+      </c:when>
+      <c:otherwise>
+        <div class="room"><b>Sharing details not provided</b><span>Rent: &#8377;<fmt:formatNumber value="${s.rent}"/> / month</span></div>
+      </c:otherwise>
+    </c:choose>
+  </div>
+  <c:if test="${not empty s.facilities}"><div class="chips"><c:forTokens items="${s.facilities}" delims="," var="f"><span class="chip"><c:out value="${f}"/></span></c:forTokens></div></c:if>
+  <p><a class="btn" href="${ctx}/stays/view?id=${s.id}">View Details</a></p>
   <c:if test="${not empty s.owner_email and not empty user}"><p><a href="mailto:<c:out value='${s.owner_email}'/>"><c:out value="${s.owner_email}"/></a></p></c:if>
   <c:if test="${not empty s.phone and not empty user}">
     <a class="btn" href="tel:+91<c:out value='${s.phone}'/>">Call</a>

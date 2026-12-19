@@ -31,6 +31,7 @@ public class StaysServlet extends HttpServlet {
         sql.append(" ORDER BY id DESC");
         List<Map<String, Object>> rows = Db.query(sql.toString(), p.toArray());
 
+        Rooms.attach(rows);
         Double lat = Web.dblOrNull(Web.str(req, "lat")), lng = Web.dblOrNull(Web.str(req, "lng"));
         if (validPoint(lat, lng)) {
             for (Map<String, Object> r : rows)

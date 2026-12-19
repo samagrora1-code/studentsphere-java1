@@ -26,6 +26,7 @@ public class DeleteServlet extends HttpServlet {
             && ((Number) owner).longValue() == ((Number) user.get("id")).longValue();
         if (!admin && !mine) { res.sendError(403); return; }
 
+        if ("stay".equals(type)) Db.update("DELETE FROM stay_rooms WHERE stay_id = ?", id);
         Db.update("DELETE FROM photos WHERE owner_type = ? AND owner_id = ?", type, id);
         Db.update("DELETE FROM " + table + " WHERE id = ?", id);
         res.sendRedirect(back);

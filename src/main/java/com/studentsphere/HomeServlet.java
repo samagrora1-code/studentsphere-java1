@@ -13,7 +13,9 @@ public class HomeServlet extends HttpServlet {
         req.setAttribute("freeCount", Db.query("SELECT COUNT(*) AS n FROM items WHERE price = 0").get(0).get("n"));
         req.setAttribute("stayCount", Db.query("SELECT COUNT(*) AS n FROM stays").get(0).get("n"));
         req.setAttribute("fresh", Db.query(Db.ITEMS + " ORDER BY id DESC LIMIT 4"));
-        req.setAttribute("popular", Db.query(Db.STAYS + " ORDER BY id DESC LIMIT 3"));
+        java.util.List<java.util.Map<String, Object>> popular = Db.query(Db.STAYS + " ORDER BY id DESC LIMIT 3");
+        Rooms.attach(popular);
+        req.setAttribute("popular", popular);
         Web.view(req, res, "home");
     }
 }
