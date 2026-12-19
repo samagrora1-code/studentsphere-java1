@@ -17,6 +17,8 @@ public class AppFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) rq;
         HttpServletResponse res = (HttpServletResponse) rs;
         req.setCharacterEncoding("UTF-8");
+        String support = System.getenv("SUPPORT_EMAIL");
+        if (support != null && !support.isBlank()) req.setAttribute("supportEmail", support.trim());
         HttpSession session = req.getSession(true);
         if (session.getAttribute("csrf") == null) {
             byte[] b = new byte[24];

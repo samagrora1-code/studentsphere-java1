@@ -3,80 +3,64 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <c:set var="title" value="Home"/>
 <%@ include file="/WEB-INF/jsp/header.jspf" %>
-<section class="hero-section">
-  <div class="hero-copy">
-    <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR CAMPUS, YOUR COMMUNITY</span>
-    <h1>Your campus life,<br><span>made easier.</span></h1>
-    <p class="hero-lead">Find a place to stay, discover useful student essentials and pass good resources forward — all in one student community.</p>
-    <div class="hero-actions">
-      <a class="btn" href="${ctx}/stays">Find a PG <span aria-hidden="true">→</span></a>
-      <a class="btn alt" href="${ctx}/items">Explore resources</a>
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Made by students, for students</span>
+    <h1>Your Campus Life, Made Easier.</h1>
+    <p class="lead">Find a PG or hostel near your college, compare places on a map, and buy, sell, donate or swap books and gear with other students.</p>
+    <div class="cta">
+      <a class="btn lg" href="${ctx}/stays"><i data-lucide="search"></i>Find a PG</a>
+      <a class="btn alt lg" href="${ctx}/items"><i data-lucide="book-open"></i>Explore Resources</a>
     </div>
-    <div class="hero-proof"><span class="proof-icon">✦</span><span>Made for students, shaped by your campus community.</span></div>
+    <ul class="facts">
+      <li><b><c:out value="${itemCount}"/></b> resources listed</li>
+      <li><b><c:out value="${freeCount}"/></b> free</li>
+      <li><b><c:out value="${stayCount}"/></b> PGs and hostels</li>
+    </ul>
   </div>
-  <div class="hero-visual">
-    <img class="hero-photo" alt="University students spending time together on campus" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&q=85&auto=format&fit=crop">
-    <div class="hero-float float-top"><span class="float-icon">⌂</span><span><b>Find your space</b><small>Explore nearby stays</small></span></div>
-    <div class="hero-float float-bottom"><span class="float-icon resource-icon">↗</span><span><b>Share more. Spend less.</b><small>Exchange student essentials</small></span></div>
-    <div class="hero-orbit" aria-hidden="true"></div>
-  </div>
-</section>
-<section class="quick-stats" aria-label="StudentSphere activity">
-  <div><strong><c:out value="${itemCount}"/></strong><span>Resources listed</span></div>
-  <div><strong><c:out value="${freeCount}"/></strong><span>Free resources</span></div>
-  <div><strong><c:out value="${stayCount}"/></strong><span>Places to stay</span></div>
-  <p>Useful campus discoveries, all in one place.</p>
-</section>
-<section class="intro-section">
-  <div class="section-heading"><span class="eyebrow">EXPLORE STUDENTSPHERE</span><h2>Everything you need for<br>your next campus chapter.</h2><p>Spend less time searching and more time settling into student life.</p></div>
-  <div class="feature-grid">
-    <a class="feature-card feature-stay" href="${ctx}/stays">
-      <div class="feature-art"><img src="${ctx}/static/samples/hostel.svg" alt="Illustration of student accommodation" loading="lazy"><span class="feature-symbol">⌂</span></div>
-      <div class="feature-body"><span class="feature-kicker">ACCOMMODATION</span><h3>Find a place that feels like yours.</h3><p>Explore PGs and hostels, compare options and discover stays around your campus.</p><span class="text-link">Explore PGs <b>→</b></span></div>
-    </a>
-    <a class="feature-card feature-resource" href="${ctx}/items">
-      <div class="feature-art"><img src="${ctx}/static/samples/books.svg" alt="Illustration of books and study resources" loading="lazy"><span class="feature-symbol">↗</span></div>
-      <div class="feature-body"><span class="feature-kicker">RESOURCE EXCHANGE</span><h3>Pass useful things forward.</h3><p>Find books, notes and student essentials. Sell, donate or exchange what you no longer need.</p><span class="text-link">Browse resources <b>→</b></span></div>
-    </a>
+  <div class="hero-art">
+    <figure class="art main"><img src="${ctx}/static/img/hero-campus.jpg" alt="Students on campus" onerror="this.onerror=null;this.src='${ctx}/static/samples/pg-room.svg'"></figure>
+    <figure class="art"><img src="${ctx}/static/samples/books.svg" alt=""><figcaption>Books and notes</figcaption></figure>
+    <figure class="art"><img src="${ctx}/static/samples/map.svg" alt=""><figcaption>Stays near you</figcaption></figure>
   </div>
 </section>
-<section class="how-section">
-  <div class="how-copy"><span class="eyebrow">SIMPLE BY DESIGN</span><h2>Good things happen<br>when students connect.</h2><p>StudentSphere brings everyday campus needs into one easy-to-use community space.</p></div>
-  <div class="steps-grid">
-    <article class="step-card"><span>01</span><h3>Explore</h3><p>Browse available stays and student resources.</p></article>
-    <article class="step-card"><span>02</span><h3>Compare</h3><p>Review details and find an option that works for you.</p></article>
-    <article class="step-card"><span>03</span><h3>Connect</h3><p>Contact the listing owner and make arrangements directly.</p></article>
-  </div>
-</section>
-<section class="community-banner">
-  <div><span class="eyebrow">BUILT AROUND STUDENT LIFE</span><h2>Your next useful discovery<br>could be just around the corner.</h2><p>Join a community where students help students settle in, study and share.</p></div>
-  <a class="btn banner-btn" href="${ctx}/register">Join the community <span aria-hidden="true">→</span></a>
-</section>
-<section class="listings-section">
-  <div class="section-title-row"><div><span class="eyebrow">RECENT FINDS</span><h2>Fresh on the exchange</h2><p>Useful resources shared by the student community.</p></div><a class="text-link" href="${ctx}/items">View all resources <b>→</b></a></div>
-  <div class="grid"><c:forEach var="it" items="${fresh}"><%@ include file="/WEB-INF/jsp/item-card.jspf" %></c:forEach></div>
-</section>
-<section class="listings-section last-listings">
-  <div class="section-title-row"><div><span class="eyebrow">PLACES TO CALL HOME</span><h2>Latest stays in Bengaluru</h2><p>Explore accommodation listings shared on StudentSphere.</p></div><a class="text-link" href="${ctx}/stays">View all stays <b>→</b></a></div>
+
+<section class="sec">
+  <div class="sec-head"><h2>Latest PG listings</h2><a href="${ctx}/stays">View all PGs</a></div>
   <div class="grid"><c:forEach var="s" items="${popular}"><%@ include file="/WEB-INF/jsp/stay-card.jspf" %></c:forEach></div>
+  <c:if test="${empty popular}"><p>No PGs listed yet.</p></c:if>
 </section>
-<section class="gallery-section" aria-label="StudentSphere illustrations">
-  <div class="section-title-row"><div><span class="eyebrow">A GLIMPSE OF CAMPUS LIFE</span><h2>Explore what matters to you</h2><p>Illustrations and sample visuals. Actual listings use owner-uploaded photographs.</p></div></div>
-  <div class="stage-wrap">
-    <button type="button" class="nav" id="prev" aria-label="Previous image">‹</button>
-    <figure class="stage"><button type="button" id="open" aria-label="Enlarge image"><img id="stage" alt="" src="${ctx}/static/samples/pg-room.svg"></button><figcaption id="cap">Cosy PG room with a bed and study desk</figcaption></figure>
-    <button type="button" class="nav" id="next" aria-label="Next image">›</button>
+
+<section class="sec">
+  <div class="sec-head"><h2>Popular academic resources</h2><a href="${ctx}/items">View all resources</a></div>
+  <div class="grid tiles">
+    <a class="tile" href="${ctx}/items?q=Books"><img src="${ctx}/static/samples/books.svg" alt="" loading="lazy"><span>Books</span></a>
+    <a class="tile" href="${ctx}/items?q=Stationery"><img src="${ctx}/static/samples/stationery.svg" alt="" loading="lazy"><span>Stationery</span></a>
+    <a class="tile" href="${ctx}/items?q=Electronics"><img src="${ctx}/static/samples/electronics.svg" alt="" loading="lazy"><span>Electronics</span></a>
+    <a class="tile" href="${ctx}/stays"><img src="${ctx}/static/samples/hostel.svg" alt="" loading="lazy"><span>PGs and hostels</span></a>
   </div>
-  <div class="thumbs">
-    <button type="button" class="shot" data-src="${ctx}/static/samples/pg-room.svg" data-cap="Cosy PG room with a bed and study desk"><img src="${ctx}/static/samples/pg-room.svg" alt="PG room illustration" loading="lazy"></button>
-    <button type="button" class="shot" data-src="${ctx}/static/samples/study-desk.svg" data-cap="A quiet study corner"><img src="${ctx}/static/samples/study-desk.svg" alt="Study desk illustration" loading="lazy"></button>
-    <button type="button" class="shot" data-src="${ctx}/static/samples/books.svg" data-cap="Second-hand textbooks from seniors"><img src="${ctx}/static/samples/books.svg" alt="Books illustration" loading="lazy"></button>
-    <button type="button" class="shot" data-src="${ctx}/static/samples/stationery.svg" data-cap="Notebooks and stationery to share"><img src="${ctx}/static/samples/stationery.svg" alt="Stationery illustration" loading="lazy"></button>
-    <button type="button" class="shot" data-src="${ctx}/static/samples/electronics.svg" data-cap="Electronics and project kits"><img src="${ctx}/static/samples/electronics.svg" alt="Electronics illustration" loading="lazy"></button>
-    <button type="button" class="shot" data-src="${ctx}/static/samples/hostel.svg" data-cap="Hostels close to your campus"><img src="${ctx}/static/samples/hostel.svg" alt="Hostel illustration" loading="lazy"></button>
-    <button type="button" class="shot" data-src="${ctx}/static/samples/map.svg" data-cap="Find stays near you on the map"><img src="${ctx}/static/samples/map.svg" alt="Map illustration" loading="lazy"></button>
-  </div>
+  <h3 class="sub">Latest from students</h3>
+  <div class="grid"><c:forEach var="it" items="${fresh}"><%@ include file="/WEB-INF/jsp/item-card.jspf" %></c:forEach></div>
+  <c:if test="${empty fresh}"><p>No resources listed yet.</p></c:if>
 </section>
-<dialog id="lb" aria-label="Enlarged image"><img id="lbImg" alt=""><p id="lbCap"></p><div class="row"><button type="button" class="btn alt" id="lbPrev">Previous</button><button type="button" class="btn alt" id="lbNext">Next</button><button type="button" class="btn" id="lbClose">Close</button></div></dialog>
-<script src="${ctx}/static/home.js"></script>
+
+<section class="sec">
+  <h2>How StudentSphere works</h2>
+  <ol class="steps">
+    <li class="step"><span class="ico"><i data-lucide="search"></i></span><h3>Search</h3><p>Browse PGs and resources, or filter by area and price.</p></li>
+    <li class="step"><span class="ico"><i data-lucide="map-pin"></i></span><h3>Compare on the map</h3><p>See where each PG is, and how far it is from you.</p></li>
+    <li class="step"><span class="ico"><i data-lucide="message-circle"></i></span><h3>Contact directly</h3><p>Log in to call or WhatsApp the owner or seller.</p></li>
+    <li class="step"><span class="ico"><i data-lucide="handshake"></i></span><h3>Meet and verify</h3><p>Visit a PG in person before you pay any deposit.</p></li>
+  </ol>
+</section>
+
+<section class="sec band">
+  <h2>A community that shares</h2>
+  <div class="grid">
+    <div><span class="ico"><i data-lucide="gift"></i></span><h3>Give things a second life</h3><p>Donate or exchange books, calculators and project kits.</p></div>
+    <div><span class="ico"><i data-lucide="map-pin"></i></span><h3>Know where it is</h3><p>Every PG is pinned on a map by its owner.</p></div>
+    <div><span class="ico"><i data-lucide="users"></i></span><h3>Student to student</h3><p>Talk to owners and sellers directly, with no middleman.</p></div>
+  </div>
+  <c:if test="${empty user}"><p><a class="btn" href="${ctx}/register">Join StudentSphere</a></p></c:if>
+</section>
 <%@ include file="/WEB-INF/jsp/footer.jspf" %>

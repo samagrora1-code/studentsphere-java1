@@ -3,38 +3,31 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><c:out value="${title}"/> · StudentSphere</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="${ctx}/static/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="${ctx}/static/style.css">
 <c:if test="${leaflet}"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"></c:if>
 </head><body>
-<header class="site-header">
-  <nav class="site-nav" aria-label="Main navigation">
-    <a class="brand" href="${ctx}/" aria-label="StudentSphere home">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img"><circle cx="20" cy="20" r="17"/><path d="M9 17.5 20 12l11 5.5L20 23 9 17.5Z"/><path d="M13 20v7c4.5 3.2 9.5 3.2 14 0v-7M31 18v8"/></svg></span>
-      <span>Student<span class="brand-accent">Sphere</span><small>Campus life, connected</small></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">☰</button>
-    <div class="nav-links" id="nav-links">
-      <a href="${ctx}/">Home</a>
-      <a href="${ctx}/stays">PG &amp; Hostels</a>
-      <a href="${ctx}/items">Resource Exchange</a>
-      <c:choose>
-        <c:when test="${not empty user}">
-          <span class="nav-greeting">Hi, <c:out value="${user.name}"/></span>
-          <form method="post" action="${ctx}/logout" class="inline">
-            <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
-            <button class="btn btn-small alt">Log out</button>
-          </form>
-        </c:when>
-        <c:otherwise><a class="nav-login" href="${ctx}/login">Log in</a><a class="btn btn-small" href="${ctx}/register">Join StudentSphere</a></c:otherwise>
-      </c:choose>
-    </div>
+<header class="top"><div class="bar wrap">
+  <a class="brand" href="${ctx}/"><img src="${ctx}/static/logo.svg" alt="" width="36" height="36"><span>StudentSphere</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><i data-lucide="menu"></i><span>Menu</span></button>
+  <nav id="menu" class="menu" aria-label="Main">
+    <a href="${ctx}/stays"><i data-lucide="map-pin"></i>PG Finder</a>
+    <a href="${ctx}/items"><i data-lucide="book-open"></i>Resources</a>
+    <a href="${ctx}/stays/new"><i data-lucide="circle-plus"></i>List your PG</a>
+    <span class="grow"></span>
+    <c:choose>
+      <c:when test="${not empty user}">
+        <span class="who">Hi, <c:out value="${user.name}"/></span>
+        <form method="post" action="${ctx}/logout" class="inline">
+          <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
+          <button class="btn alt">Log out</button>
+        </form>
+      </c:when>
+      <c:otherwise><a href="${ctx}/login">Login</a><a class="btn" href="${ctx}/register">Sign up</a></c:otherwise>
+    </c:choose>
   </nav>
-</header>
-<main>
+</div></header>
+<main class="wrap">
 <c:if test="${not empty error}"><p class="err" role="alert"><c:out value="${error}"/></p></c:if>
-<script>
-(function(){var b=document.querySelector('.menu-toggle'),n=document.getElementById('nav-links');if(!b||!n)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));n.classList.toggle('is-open',!open);});})();
-</script>

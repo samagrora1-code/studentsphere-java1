@@ -62,3 +62,8 @@ name (keep the .svg name in home.jsp in sync, or change the file names in home.j
 ## Owner email
 "List your PG" has an optional owner email, shown (as a mailto link) only to logged-in visitors.
 Existing databases: ALTER TABLE stays ADD COLUMN owner_email VARCHAR(120) NULL;
+
+## Design (Stage 2)
+Blue-and-white theme in static/style.css, logo in static/logo.svg, Lucide icons loaded from jsDelivr.
+Drop a licensed campus photo at src/main/webapp/static/img/hero-campus.jpg to replace the hero picture
+(until then a drawing is shown). Optional env var SUPPORT_EMAIL shows a contact email in the footer.
