@@ -41,10 +41,15 @@ public class ItemsServlet extends HttpServlet {
         else if (!CATEGORIES.contains(category) || !TYPES.contains(type) || !CONDITIONS.contains(cond)) error = "Choose a valid category, type and condition.";
         else if (price == null || price < 0 || price > 10_000_000) error = "Enter a price of 0 or more.";
         else if (!phone.matches("\\d{10}")) error = "Enter a 10-digit phone number.";
+        byte[] image = null;
+        String raw = Web.str(req, "image");
+        if (error == null && !raw.isEmpty()) {
+            try { image = Images.parse(raw); } catch (IllegalArgumentException e) { error = e.getMessage(); }
+        }
         if (error != null) { req.setAttribute("error", error); doGet(req, res); return; }
         if (type.equals("Donation")) price = 0;
-        Db.update("INSERT INTO items (user_id, name, category, item_type, item_condition, price, phone) VALUES (?,?,?,?,?,?,?)",
-                  user.get("id"), name, category, type, cond, price, phone);
+        Db.update("INSERT INTO items (user_id, name, category, item_type, item_condition, price, phone, image) VALUES (?,?,?,?,?,?,?,?)",
+                  user.get("id"), name, category, type, cond, price, phone, image);
         res.sendRedirect(req.getContextPath() + "/items");
     }
 }

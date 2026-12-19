@@ -39,3 +39,10 @@ Needs: JDK 11+, Maven 3.6+, MySQL 8, Apache Tomcat 9 (not 10, which uses a diffe
    Many cloud databases need TLS, so DB_URL may need &sslMode=REQUIRED at the end.
 5. Deploy. The site is then at the root URL (no /studentsphere path).
 6. On HTTPS, add <secure>true</secure> inside <cookie-config> in web.xml.
+
+## Photos
+Photos for items and stays are resized in the browser (upload.js) and stored in the database
+(column `image`, type MEDIUMBLOB), because free hosts wipe local files on every redeploy.
+Existing databases need two one-time changes (run each on its own):
+  ALTER TABLE test.items ADD COLUMN image MEDIUMBLOB NULL;
+  ALTER TABLE test.stays ADD COLUMN image MEDIUMBLOB NULL;

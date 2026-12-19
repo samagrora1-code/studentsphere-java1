@@ -18,4 +18,6 @@ input,select{font:inherit;padding:9px;border:1px solid var(--line);border-radius
 .col{display:flex;flex-direction:column;gap:10px;max-width:360px}
 .inline{display:inline}
 .err{background:#fde8e8;border:1px solid #f5b5b5;padding:10px 14px;border-radius:8px}
+.thumb{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.thumb[hidden]{display:none}
 #map{height:360px;border-radius:14px;margin:20px 0}

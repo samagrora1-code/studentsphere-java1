@@ -18,6 +18,7 @@ CREATE TABLE items (
   item_condition ENUM('New','Like New','Good') NOT NULL,
   price INT NOT NULL DEFAULT 0,
   phone CHAR(10) NULL,
+  image MEDIUMBLOB NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 );
@@ -32,6 +33,7 @@ CREATE TABLE stays (
   lat DOUBLE NOT NULL,
   lng DOUBLE NOT NULL,
   phone CHAR(10) NULL,
+  image MEDIUMBLOB NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 );

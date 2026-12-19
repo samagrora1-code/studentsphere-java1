@@ -1,4 +1,5 @@
 <div class="card">
+  <c:if test="${it.has_image == 1}"><img class="thumb" loading="lazy" alt="" src="${ctx}/img?t=item&amp;id=${it.id}"></c:if>
   <small><c:out value="${it.type}"/> · <c:out value="${it.category}"/> · <c:out value="${it.cond}"/></small>
   <h3><c:out value="${it.name}"/></h3>
   <p><c:choose>

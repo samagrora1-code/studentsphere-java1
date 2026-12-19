@@ -6,9 +6,9 @@ import java.util.*;
 /** Small JDBC helper. Rows come back as maps so JSP can read ${row.column}. */
 public final class Db {
     public static final String ITEMS =
-        "SELECT id, name, category, item_type AS type, item_condition AS cond, price, phone FROM items";
+        "SELECT id, name, category, item_type AS type, item_condition AS cond, price, phone, IF(image IS NULL, 0, 1) AS has_image FROM items";
     public static final String STAYS =
-        "SELECT id, name, area, kind, rent, lat, lng, phone FROM stays";
+        "SELECT id, name, area, kind, rent, lat, lng, phone, IF(image IS NULL, 0, 1) AS has_image FROM stays";
 
     static {
         try { Class.forName("com.mysql.cj.jdbc.Driver"); }

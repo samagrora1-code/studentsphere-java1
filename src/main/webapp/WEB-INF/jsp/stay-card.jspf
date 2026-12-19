@@ -1,4 +1,5 @@
 <div class="card stay" data-lat="${s.lat}" data-lng="${s.lng}" data-name="<c:out value='${s.name}'/>">
+  <c:if test="${s.has_image == 1}"><img class="thumb" loading="lazy" alt="" src="${ctx}/img?t=stay&amp;id=${s.id}"></c:if>
   <small><c:out value="${s.kind}"/></small>
   <h3><c:out value="${s.name}"/></h3>
   <p><c:out value="${s.area}"/>, Bengaluru<br>
