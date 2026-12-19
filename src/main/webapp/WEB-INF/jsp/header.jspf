@@ -1,0 +1,26 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><c:out value="${title}"/> · StudentSphere</title>
+<link rel="stylesheet" href="${ctx}/static/style.css">
+<c:if test="${leaflet}"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"></c:if>
+</head><body>
+<nav>
+  <b>StudentSphere</b>
+  <a href="${ctx}/">Home</a>
+  <a href="${ctx}/items">Resource Exchange</a>
+  <a href="${ctx}/stays">PG &amp; Hostel Finder</a>
+  <c:choose>
+    <c:when test="${not empty user}">
+      <span>Hi, <c:out value="${user.name}"/></span>
+      <form method="post" action="${ctx}/logout" class="inline">
+        <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
+        <button class="btn alt">Log out</button>
+      </form>
+    </c:when>
+    <c:otherwise><a href="${ctx}/login">Login</a><a href="${ctx}/register">Sign up</a></c:otherwise>
+  </c:choose>
+</nav>
+<main>
+<c:if test="${not empty error}"><p class="err" role="alert"><c:out value="${error}"/></p></c:if>

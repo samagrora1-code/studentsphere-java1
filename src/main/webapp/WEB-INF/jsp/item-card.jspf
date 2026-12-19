@@ -1,0 +1,16 @@
+<div class="card">
+  <small><c:out value="${it.type}"/> · <c:out value="${it.category}"/> · <c:out value="${it.cond}"/></small>
+  <h3><c:out value="${it.name}"/></h3>
+  <p><c:choose>
+    <c:when test="${it.price == 0}">Free</c:when>
+    <c:otherwise>₹<fmt:formatNumber value="${it.price}"/></c:otherwise>
+  </c:choose></p>
+  <c:choose>
+    <c:when test="${empty it.phone}"><small>Sample listing, no contact number</small></c:when>
+    <c:when test="${not empty user}">
+      <a class="btn" href="tel:+91<c:out value='${it.phone}'/>">Call</a>
+      <a class="btn alt" href="https://wa.me/91<c:out value='${it.phone}'/>">WhatsApp</a>
+    </c:when>
+    <c:otherwise><small>Log in to see contact options</small></c:otherwise>
+  </c:choose>
+</div>

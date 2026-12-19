@@ -1,0 +1,11 @@
+<div class="card stay" data-lat="${s.lat}" data-lng="${s.lng}" data-name="<c:out value='${s.name}'/>">
+  <small><c:out value="${s.kind}"/></small>
+  <h3><c:out value="${s.name}"/></h3>
+  <p><c:out value="${s.area}"/>, Bengaluru<br>
+     ₹<fmt:formatNumber value="${s.rent}"/>/month
+     <c:if test="${not empty s.dist}"><br><b><fmt:formatNumber value="${s.dist}" maxFractionDigits="1"/> km away</b></c:if></p>
+  <c:if test="${not empty s.phone and not empty user}">
+    <a class="btn" href="tel:+91<c:out value='${s.phone}'/>">Call</a>
+    <a class="btn alt" href="https://wa.me/91<c:out value='${s.phone}'/>">WhatsApp</a>
+  </c:if>
+</div>
