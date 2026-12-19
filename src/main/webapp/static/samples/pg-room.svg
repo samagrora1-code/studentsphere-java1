@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Sample PG room with a bed, desk and window">
+<rect width="800" height="520" fill="#f3e9dc"/><rect y="380" width="800" height="140" fill="#c9a27a"/>
+<rect x="555" y="65" width="180" height="200" fill="#8b6b4a"/><rect x="565" y="75" width="160" height="180" fill="#bfe3ff"/>
+<circle cx="680" cy="125" r="26" fill="#ffe27a"/><path d="M645 75v180M565 165h160" stroke="#8b6b4a" stroke-width="6"/>
+<rect x="540" y="60" width="26" height="215" fill="#e9b8a3"/><rect x="734" y="60" width="26" height="215" fill="#e9b8a3"/>
+<rect x="250" y="85" width="120" height="85" fill="#fff" stroke="#8b6b4a" stroke-width="6"/><path d="M262 160l35-45 25 30 18-20 20 35z" fill="#7bb274"/><circle cx="340" cy="112" r="9" fill="#f4b942"/>
+<rect x="50" y="335" width="350" height="22" fill="#6b4a2f"/><rect x="60" y="355" width="16" height="50" fill="#6b4a2f"/><rect x="374" y="355" width="16" height="50" fill="#6b4a2f"/>
+<rect x="60" y="255" width="330" height="95" rx="14" fill="#e8eefc"/><rect x="170" y="275" width="220" height="75" rx="10" fill="#3f63c4"/>
+<rect x="78" y="262" width="95" height="42" rx="16" fill="#fff"/>
+<rect x="440" y="335" width="290" height="16" fill="#8b5e3c"/><rect x="455" y="351" width="14" height="60" fill="#8b5e3c"/><rect x="701" y="351" width="14" height="60" fill="#8b5e3c"/>
+<rect x="490" y="290" width="120" height="45" rx="4" fill="#2b2f3a"/><rect x="480" y="334" width="140" height="6" rx="3" fill="#9aa3b2"/>
+<path d="M680 335v-80l30-25" stroke="#444" stroke-width="6" fill="none"/><path d="M692 218l40 8-14 24z" fill="#f4b942"/></svg>

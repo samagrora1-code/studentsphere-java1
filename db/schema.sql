@@ -28,6 +28,7 @@ CREATE TABLE stays (
   user_id INT NULL,
   name VARCHAR(120) NOT NULL,
   owner_name VARCHAR(80) NULL,
+  owner_email VARCHAR(120) NULL,
   area VARCHAR(80) NOT NULL,
   address VARCHAR(200) NULL,
   kind VARCHAR(20) NOT NULL,

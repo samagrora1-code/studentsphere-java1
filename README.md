@@ -53,3 +53,12 @@ Existing databases need the `photos` table from db/schema.sql (run that CREATE T
 - Existing databases need: ALTER TABLE stays ADD COLUMN owner_name VARCHAR(80) NULL;
   ALTER TABLE stays ADD COLUMN address VARCHAR(200) NULL;
   ALTER TABLE users ADD COLUMN is_admin INT NOT NULL DEFAULT 0;
+
+## Home page gallery
+home.jsp has a photo gallery (arrows, thumbnails, auto-advance, click to enlarge) and photo category tiles.
+The sample pictures are drawings in static/samples/*.svg. Replace any file with your own photo of the same
+name (keep the .svg name in home.jsp in sync, or change the file names in home.jsp).
+
+## Owner email
+"List your PG" has an optional owner email, shown (as a mailto link) only to logged-in visitors.
+Existing databases: ALTER TABLE stays ADD COLUMN owner_email VARCHAR(120) NULL;

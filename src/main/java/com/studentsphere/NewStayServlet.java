@@ -22,6 +22,7 @@ public class NewStayServlet extends HttpServlet {
         Map<String, Object> user = Web.user(req);
         if (user == null) { res.sendRedirect(req.getContextPath() + "/login"); return; }
         String name = Web.str(req, "name"), owner = Web.str(req, "owner"), phone = Web.str(req, "phone");
+        String email = Web.str(req, "email").toLowerCase();
         String area = Web.str(req, "area"), address = Web.str(req, "address"), kind = Web.str(req, "kind");
         Integer rent = Web.intOrNull(Web.str(req, "rent"));
         Double lat = Web.dblOrNull(Web.str(req, "newLat")), lng = Web.dblOrNull(Web.str(req, "newLng"));
@@ -30,6 +31,7 @@ public class NewStayServlet extends HttpServlet {
         if (name.isEmpty() || name.length() > 120) error = "Enter the PG name (up to 120 characters).";
         else if (owner.isEmpty() || owner.length() > 80) error = "Enter the owner's name (up to 80 characters).";
         else if (!phone.matches("\\d{10}")) error = "Enter a 10-digit mobile number.";
+        else if (!email.isEmpty() && (email.length() > 120 || !email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+"))) error = "Enter a valid email, or leave it empty.";
         else if (area.isEmpty() || area.length() > 80) error = "Enter the area, for example HSR Layout.";
         else if (address.length() > 200) error = "The address is too long (200 characters at most).";
         else if (!KINDS.contains(kind)) error = "Choose a valid type.";
@@ -43,8 +45,8 @@ public class NewStayServlet extends HttpServlet {
         }
         if (error != null) { req.setAttribute("error", error); Web.view(req, res, "stay-new"); return; }
 
-        long id = Db.insert("INSERT INTO stays (user_id, name, owner_name, area, address, kind, rent, lat, lng, phone) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                            user.get("id"), name, owner, area, address.isEmpty() ? null : address, kind, rent, lat, lng, phone);
+        long id = Db.insert("INSERT INTO stays (user_id, name, owner_name, owner_email, area, address, kind, rent, lat, lng, phone) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                            user.get("id"), name, owner, email.isEmpty() ? null : email, area, address.isEmpty() ? null : address, kind, rent, lat, lng, phone);
         Images.save("stay", id, images);
         res.sendRedirect(req.getContextPath() + "/stays");
     }

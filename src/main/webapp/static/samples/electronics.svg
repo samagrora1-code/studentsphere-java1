@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Sample microcontroller kit with a circuit board and LEDs">
+<rect width="800" height="520" fill="#12343b"/>
+<rect x="130" y="130" width="540" height="300" rx="18" fill="#0f8a7d"/><rect x="60" y="215" width="110" height="110" fill="#c7ccd4"/><rect x="75" y="235" width="80" height="70" fill="#9aa3b2"/>
+<rect x="330" y="200" width="150" height="150" rx="8" fill="#1d2230"/><circle cx="352" cy="222" r="7" fill="#c7ccd4"/>
+<g fill="#d8dde6"><rect x="318" y="215" width="12" height="6"/><rect x="318" y="240" width="12" height="6"/><rect x="318" y="265" width="12" height="6"/><rect x="318" y="290" width="12" height="6"/><rect x="318" y="315" width="12" height="6"/><rect x="480" y="215" width="12" height="6"/><rect x="480" y="240" width="12" height="6"/><rect x="480" y="265" width="12" height="6"/><rect x="480" y="290" width="12" height="6"/><rect x="480" y="315" width="12" height="6"/></g>
+<rect x="200" y="150" width="320" height="22" fill="#1d2230"/><rect x="200" y="395" width="400" height="22" fill="#1d2230"/>
+<g fill="#ffd34d"><rect x="215" y="156" width="10" height="10"/><rect x="245" y="156" width="10" height="10"/><rect x="275" y="156" width="10" height="10"/><rect x="305" y="156" width="10" height="10"/><rect x="335" y="156" width="10" height="10"/><rect x="365" y="156" width="10" height="10"/></g>
+<circle cx="590" cy="190" r="14" fill="#ff5a5a"/><circle cx="625" cy="190" r="14" fill="#5aff8a"/><circle cx="590" cy="235" r="14" fill="#5ab4ff"/>
+<path d="M200 300h110M500 250h60v-45M500 300h130" stroke="#7fe0d2" stroke-width="5" fill="none"/></svg>

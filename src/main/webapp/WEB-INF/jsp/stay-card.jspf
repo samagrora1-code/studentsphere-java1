@@ -9,6 +9,7 @@
      <c:if test="${not empty s.owner_name}">Owner: <c:out value="${s.owner_name}"/><br></c:if>
      ₹<fmt:formatNumber value="${s.rent}"/>/month
      <c:if test="${not empty s.dist}"><br><b><fmt:formatNumber value="${s.dist}" maxFractionDigits="1"/> km away</b></c:if></p>
+  <c:if test="${not empty s.owner_email and not empty user}"><p><a href="mailto:<c:out value='${s.owner_email}'/>"><c:out value="${s.owner_email}"/></a></p></c:if>
   <c:if test="${not empty s.phone and not empty user}">
     <a class="btn" href="tel:+91<c:out value='${s.phone}'/>">Call</a>
     <a class="btn alt" href="https://wa.me/91<c:out value='${s.phone}'/>">WhatsApp</a>

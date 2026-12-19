@@ -11,6 +11,7 @@
   <input type="hidden" name="newLng" id="newLng" value="<c:out value='${param.newLng}'/>">
   <input name="name" placeholder="Name of PG" maxlength="120" required value="<c:out value='${param.name}'/>">
   <input name="owner" placeholder="Owner name" maxlength="80" required value="<c:out value='${param.owner}'/>">
+  <input name="email" type="email" placeholder="Owner email (optional)" maxlength="120" value="<c:out value='${param.email}'/>">
   <input name="phone" type="tel" pattern="[0-9]{10}" placeholder="Mobile number (10 digits)" required value="<c:out value='${param.phone}'/>">
   <select name="kind">
     <c:forEach var="k" items="PG Boys,PG Girls,PG Co-ed,Hostel Boys,Hostel Girls"><option <c:if test="${param.kind == k}">selected</c:if>>${k}</option></c:forEach>
