@@ -28,9 +28,8 @@
   <select name="cond"><option>New</option><option>Like New</option><option>Good</option></select>
   <input name="price" type="number" min="0" placeholder="Price in ₹" required>
   <input name="phone" type="tel" pattern="[0-9]{10}" placeholder="10-digit phone" required>
-  <label>Photo (optional) <input type="file" accept="image/*" data-target="image"></label>
-  <input type="hidden" name="image">
-  <img class="thumb preview" alt="Photo preview" hidden>
+  <label>Photos (optional, up to 4) <input type="file" accept="image/*" multiple data-photos></label>
+  <span class="previews"></span> <small class="hint"></small>
   <button class="btn">List item</button>
 </form>
 </c:when>

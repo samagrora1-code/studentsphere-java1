@@ -56,14 +56,15 @@ public class StaysServlet extends HttpServlet {
         else if (rent == null || rent < 1 || rent > 1_000_000) error = "Enter the monthly rent.";
         else if (!validPoint(lat, lng)) error = "Click the map to set the location first.";
         else if (!phone.isEmpty() && !phone.matches("\\d{10}")) error = "Phone must be 10 digits, or leave it empty.";
-        byte[] image = null;
-        String raw = Web.str(req, "image");
-        if (error == null && !raw.isEmpty()) {
-            try { image = Images.parse(raw); } catch (IllegalArgumentException e) { error = e.getMessage(); }
+        List<byte[]> images = new ArrayList<>();
+        if (error == null) {
+            try { images = Images.parseAll(req.getParameterValues("image")); }
+            catch (IllegalArgumentException e) { error = e.getMessage(); }
         }
         if (error != null) { req.setAttribute("error", error); doGet(req, res); return; }
-        Db.update("INSERT INTO stays (user_id, name, area, kind, rent, lat, lng, phone, image) VALUES (?,?,?,?,?,?,?,?,?)",
-                  user.get("id"), name, area, kind, rent, lat, lng, phone.isEmpty() ? null : phone, image);
+        long id = Db.insert("INSERT INTO stays (user_id, name, area, kind, rent, lat, lng, phone) VALUES (?,?,?,?,?,?,?,?)",
+                            user.get("id"), name, area, kind, rent, lat, lng, phone.isEmpty() ? null : phone);
+        Images.save("stay", id, images);
         res.sendRedirect(req.getContextPath() + "/stays");
     }
 }

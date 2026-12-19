@@ -6,9 +6,9 @@ import java.util.*;
 /** Small JDBC helper. Rows come back as maps so JSP can read ${row.column}. */
 public final class Db {
     public static final String ITEMS =
-        "SELECT id, name, category, item_type AS type, item_condition AS cond, price, phone, IF(image IS NULL, 0, 1) AS has_image FROM items";
+        "SELECT id, name, category, item_type AS type, item_condition AS cond, price, phone, (SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_count, (SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_ids FROM items";
     public static final String STAYS =
-        "SELECT id, name, area, kind, rent, lat, lng, phone, IF(image IS NULL, 0, 1) AS has_image FROM stays";
+        "SELECT id, name, area, kind, rent, lat, lng, phone, (SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_count, (SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_ids FROM stays";
 
     static {
         try { Class.forName("com.mysql.cj.jdbc.Driver"); }
@@ -45,6 +45,20 @@ public final class Db {
                 }
                 return rows;
             }
+        } catch (SQLException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Runs an INSERT and returns the new row id. */
+    public static long insert(String sql, Object... params) {
+        try (Connection c = open(); PreparedStatement st = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            bind(st, params);
+            st.executeUpdate();
+            try (ResultSet rs = st.getGeneratedKeys()) {
+                if (rs.next()) return rs.getLong(1);
+            }
+            throw new IllegalStateException("No id returned");
         } catch (SQLException e) {
             throw new IllegalStateException(e);
         }

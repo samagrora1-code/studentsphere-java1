@@ -1,3 +1,11 @@
 </main>
 <footer>A college community project helping students share resources and find a place to stay.</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var m = e.target.closest ? e.target.closest('.mini') : null;
+  if (!m) return;
+  var big = m.closest('.card').querySelector('.thumb');
+  if (big) big.src = m.src;
+});
+</script>
 </body></html>

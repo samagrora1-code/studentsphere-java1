@@ -30,9 +30,8 @@
   <input name="rent" type="number" min="1" placeholder="Rent per month ₹" required>
   <select name="kind"><option>PG Boys</option><option>PG Girls</option><option>PG Co-ed</option><option>Hostel Boys</option><option>Hostel Girls</option></select>
   <input name="phone" type="tel" pattern="[0-9]{10}" placeholder="Phone (optional)">
-  <label>Photo (optional) <input type="file" accept="image/*" data-target="image"></label>
-  <input type="hidden" name="image">
-  <img class="thumb preview" alt="Photo preview" hidden>
+  <label>Photos (optional, up to 4) <input type="file" accept="image/*" multiple data-photos></label>
+  <span class="previews"></span> <small class="hint"></small>
   <button class="btn">Add accommodation</button>
   <small>Click the map first to set the location.</small>
 </form>

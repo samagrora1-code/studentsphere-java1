@@ -19,6 +19,28 @@ public final class Images {
         return new IllegalArgumentException("That photo could not be used. Choose a smaller JPG or PNG photo.");
     }
 
+    private static final int MAX_PHOTOS = 4;
+
+    /** Checks every submitted photo (at most 4). Empty or missing values are skipped. */
+    public static List<byte[]> parseAll(String[] raws) {
+        List<byte[]> out = new ArrayList<>();
+        if (raws == null) return out;
+        for (String r : raws) {
+            if (r == null || r.trim().isEmpty()) continue;
+            if (out.size() >= MAX_PHOTOS) throw new IllegalArgumentException("You can add up to 4 photos.");
+            out.add(parse(r.trim()));
+        }
+        return out;
+    }
+
+    /** Stores the photos for a listing, in order. */
+    public static void save(String ownerType, long ownerId, List<byte[]> images) {
+        for (int i = 0; i < images.size(); i++) {
+            Db.update("INSERT INTO photos (owner_type, owner_id, pos, data) VALUES (?,?,?,?)",
+                      ownerType, ownerId, i, images.get(i));
+        }
+    }
+
     /** Returns the JPEG bytes, or throws IllegalArgumentException with a message for the user. */
     public static byte[] parse(String dataUrl) {
         if (!dataUrl.startsWith(PREFIX) || dataUrl.length() > MAX_BYTES * 4 / 3 + 100) throw bad();
