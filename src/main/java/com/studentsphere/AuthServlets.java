@@ -20,9 +20,10 @@ public class AuthServlets {
         protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
             String email = Web.str(req, "email").toLowerCase();
             String password = req.getParameter("password") == null ? "" : req.getParameter("password");
-            List<Map<String, Object>> rows = Db.query("SELECT id, name, pass_hash FROM users WHERE email = ?", email);
+            List<Map<String, Object>> rows = Db.query("SELECT id, name, pass_hash, is_admin FROM users WHERE email = ?", email);
             if (!rows.isEmpty() && Passwords.verify(password, (String) rows.get(0).get("pass_hash"))) {
-                Web.logIn(req, rows.get(0).get("id"), rows.get(0).get("name"));
+                boolean admin = ((Number) rows.get(0).get("is_admin")).intValue() == 1;
+                Web.logIn(req, rows.get(0).get("id"), rows.get(0).get("name"), admin);
                 res.sendRedirect(req.getContextPath() + "/");
             } else {
                 req.setAttribute("error", "Wrong email or password.");
@@ -50,7 +51,7 @@ public class AuthServlets {
             if (error != null) { req.setAttribute("error", error); Web.view(req, res, "register"); return; }
             Db.update("INSERT INTO users (name, email, pass_hash) VALUES (?,?,?)", name, email, Passwords.hash(password));
             Object id = Db.query("SELECT id FROM users WHERE email = ?", email).get(0).get("id");
-            Web.logIn(req, id, name);
+            Web.logIn(req, id, name, false);
             res.sendRedirect(req.getContextPath() + "/");
         }
     }

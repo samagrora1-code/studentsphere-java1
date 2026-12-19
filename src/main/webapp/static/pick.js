@@ -1,0 +1,32 @@
+(function () {
+  var el = document.getElementById('pickmap');
+  if (!el || !window.L) return;
+  var latEl = document.getElementById('newLat'), lngEl = document.getElementById('newLng');
+  var msg = document.getElementById('pickmsg'), marker;
+  var map = L.map('pickmap').setView([12.925, 77.625], 12);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors', maxZoom: 19
+  }).addTo(map);
+
+  function setPoint(lat, lng, zoom) {
+    latEl.value = lat;
+    lngEl.value = lng;
+    if (marker) marker.setLatLng([lat, lng]); else marker = L.marker([lat, lng]).addTo(map);
+    msg.textContent = 'Location selected. Click the map to move it.';
+    if (zoom) map.setView([lat, lng], 16);
+  }
+  map.on('click', function (e) { setPoint(e.latlng.lat, e.latlng.lng, false); });
+  if (latEl.value && lngEl.value) setPoint(Number(latEl.value), Number(lngEl.value), true);
+
+  document.getElementById('here').onclick = function () {
+    msg.textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      setPoint(p.coords.latitude, p.coords.longitude, true);
+    }, function () {
+      msg.textContent = 'Location unavailable. Click the map instead.';
+    });
+  };
+  document.getElementById('pgform').addEventListener('submit', function (e) {
+    if (!latEl.value) { e.preventDefault(); msg.textContent = 'Click the map to mark the PG location first.'; el.scrollIntoView(); }
+  });
+})();

@@ -5,11 +5,19 @@
   </c:if>
   <small><c:out value="${s.kind}"/></small>
   <h3><c:out value="${s.name}"/></h3>
-  <p><c:out value="${s.area}"/>, Bengaluru<br>
+  <p><c:if test="${not empty s.address}"><c:out value="${s.address}"/><br></c:if><c:out value="${s.area}"/>, Bengaluru<br>
+     <c:if test="${not empty s.owner_name}">Owner: <c:out value="${s.owner_name}"/><br></c:if>
      ₹<fmt:formatNumber value="${s.rent}"/>/month
      <c:if test="${not empty s.dist}"><br><b><fmt:formatNumber value="${s.dist}" maxFractionDigits="1"/> km away</b></c:if></p>
   <c:if test="${not empty s.phone and not empty user}">
     <a class="btn" href="tel:+91<c:out value='${s.phone}'/>">Call</a>
     <a class="btn alt" href="https://wa.me/91<c:out value='${s.phone}'/>">WhatsApp</a>
+  </c:if>
+  <c:if test="${not empty user and (user.admin or user.id == s.user_id)}">
+    <form method="post" action="${ctx}/delete" class="inline" onsubmit="return confirm('Delete this listing?')">
+      <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
+      <input type="hidden" name="type" value="stay"><input type="hidden" name="id" value="${s.id}">
+      <button class="btn alt">Delete</button>
+    </form>
   </c:if>
 </div>

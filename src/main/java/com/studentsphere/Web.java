@@ -34,9 +34,9 @@ final class Web {
         req.getRequestDispatcher("/WEB-INF/jsp/" + jsp + ".jsp").forward(req, res);
     }
 
-    static void logIn(HttpServletRequest req, Object id, Object name) {
+    static void logIn(HttpServletRequest req, Object id, Object name, boolean admin) {
         req.getSession(true);
         req.changeSessionId(); // new session id after login
-        req.getSession().setAttribute("user", Map.of("id", id, "name", name));
+        req.getSession().setAttribute("user", Map.of("id", id, "name", name, "admin", admin));
     }
 }

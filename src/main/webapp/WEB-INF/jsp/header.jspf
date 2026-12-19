@@ -11,6 +11,7 @@
   <a href="${ctx}/">Home</a>
   <a href="${ctx}/items">Resource Exchange</a>
   <a href="${ctx}/stays">PG &amp; Hostel Finder</a>
+  <a href="${ctx}/stays/new">List your PG</a>
   <c:choose>
     <c:when test="${not empty user}">
       <span>Hi, <c:out value="${user.name}"/></span>

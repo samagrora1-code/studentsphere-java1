@@ -44,3 +44,12 @@ Needs: JDK 11+, Maven 3.6+, MySQL 8, Apache Tomcat 9 (not 10, which uses a diffe
 Each item or stay can have up to 4 photos. upload.js shrinks them in the browser and the server
 stores them in the `photos` table (MEDIUMBLOB), because free hosts wipe local files on every redeploy.
 Existing databases need the `photos` table from db/schema.sql (run that CREATE TABLE once).
+
+## Owners, deleting and admin
+- "List your PG" (/stays/new): name, owner, mobile, area, address, map location, up to 4 photos.
+- Delete buttons show on a listing for the user who created it, and on every listing for an admin.
+- Make an admin by running in the database: UPDATE users SET is_admin = 1 WHERE email = 'you@example.com';
+  then log out and log in again.
+- Existing databases need: ALTER TABLE stays ADD COLUMN owner_name VARCHAR(80) NULL;
+  ALTER TABLE stays ADD COLUMN address VARCHAR(200) NULL;
+  ALTER TABLE users ADD COLUMN is_admin INT NOT NULL DEFAULT 0;

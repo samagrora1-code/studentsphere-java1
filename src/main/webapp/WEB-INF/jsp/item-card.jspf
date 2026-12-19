@@ -17,4 +17,11 @@
     </c:when>
     <c:otherwise><small>Log in to see contact options</small></c:otherwise>
   </c:choose>
+  <c:if test="${not empty user and (user.admin or user.id == it.user_id)}">
+    <form method="post" action="${ctx}/delete" class="inline" onsubmit="return confirm('Delete this listing?')">
+      <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
+      <input type="hidden" name="type" value="item"><input type="hidden" name="id" value="${it.id}">
+      <button class="btn alt">Delete</button>
+    </form>
+  </c:if>
 </div>

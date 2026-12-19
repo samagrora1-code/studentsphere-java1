@@ -19,25 +19,8 @@
   <c:forEach var="s" items="${stays}"><%@ include file="/WEB-INF/jsp/stay-card.jspf" %></c:forEach>
 </div>
 <c:if test="${empty stays}"><p>No stays match. Raise the rent limit or change the area.</p></c:if>
-<h2>Add accommodation</h2>
-<c:choose>
-<c:when test="${not empty user}">
-<form method="post" action="${ctx}/stays" class="row" id="addStay">
-  <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
-  <input type="hidden" name="newLat" id="newLat"><input type="hidden" name="newLng" id="newLng">
-  <input name="name" placeholder="Name" maxlength="120" required>
-  <input name="area" placeholder="Area" maxlength="80" required>
-  <input name="rent" type="number" min="1" placeholder="Rent per month ₹" required>
-  <select name="kind"><option>PG Boys</option><option>PG Girls</option><option>PG Co-ed</option><option>Hostel Boys</option><option>Hostel Girls</option></select>
-  <input name="phone" type="tel" pattern="[0-9]{10}" placeholder="Phone (optional)">
-  <label>Photos (optional, up to 4) <input type="file" accept="image/*" multiple data-photos></label>
-  <span class="previews"></span> <small class="hint"></small>
-  <button class="btn">Add accommodation</button>
-  <small>Click the map first to set the location.</small>
-</form>
-</c:when>
-<c:otherwise><p><a href="${ctx}/login">Log in</a> to add accommodation.</p></c:otherwise>
-</c:choose>
+<h2>Own a PG or hostel?</h2>
+<p><a class="btn" href="${ctx}/stays/new">List your PG</a></p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="${ctx}/static/map.js"></script>
 <script src="${ctx}/static/upload.js"></script>

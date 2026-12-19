@@ -6,9 +6,9 @@ import java.util.*;
 /** Small JDBC helper. Rows come back as maps so JSP can read ${row.column}. */
 public final class Db {
     public static final String ITEMS =
-        "SELECT id, name, category, item_type AS type, item_condition AS cond, price, phone, (SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_count, (SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_ids FROM items";
+        "SELECT id, user_id, name, category, item_type AS type, item_condition AS cond, price, phone, (SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_count, (SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_ids FROM items";
     public static final String STAYS =
-        "SELECT id, name, area, kind, rent, lat, lng, phone, (SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_count, (SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_ids FROM stays";
+        "SELECT id, user_id, name, owner_name, area, address, kind, rent, lat, lng, phone, (SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_count, (SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_ids FROM stays";
 
     static {
         try { Class.forName("com.mysql.cj.jdbc.Driver"); }
