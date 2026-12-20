@@ -8,7 +8,7 @@ public final class Db {
     public static final String ITEMS =
         "SELECT id, user_id, name, category, item_type AS type, item_condition AS cond, price, phone, (SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_count, (SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_ids FROM items";
     public static final String STAYS =
-        "SELECT id, user_id, name, owner_name, owner_email, area, address, nearby_college, description, facilities, kind, rent, lat, lng, phone, (SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_count, (SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_ids FROM stays";
+        "SELECT id, user_id, name, owner_name, owner_email, area, address, nearby_college, description, facilities, property_rules, faq, kind, rent, lat, lng, phone, (SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_count, (SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'stay' AND p.owner_id = stays.id) AS photo_ids FROM stays";
 
     static {
         try { Class.forName("com.mysql.cj.jdbc.Driver"); }

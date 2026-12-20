@@ -35,6 +35,7 @@ public class NewStayServlet extends HttpServlet {
         String email = Web.str(req, "email").toLowerCase();
         String area = Web.str(req, "area"), address = Web.str(req, "address"), kind = Web.str(req, "kind");
         String college = Web.str(req, "college"), description = Web.str(req, "description");
+        String propertyRules = Web.str(req, "propertyRules"), faq = Web.str(req, "faq");
         Double lat = Web.dblOrNull(Web.str(req, "newLat")), lng = Web.dblOrNull(Web.str(req, "newLng"));
 
         String error = null;
@@ -46,6 +47,8 @@ public class NewStayServlet extends HttpServlet {
         else if (address.length() > 200) error = "The address is too long (200 characters at most).";
         else if (college.length() > 120) error = "The college name is too long (120 characters at most).";
         else if (description.length() > 1000) error = "The description is too long (1000 characters at most).";
+        else if (propertyRules.length() > 1000) error = "Property rules are too long (1000 characters at most).";
+        else if (faq.length() > 2000) error = "FAQs are too long (2000 characters at most).";
         else if (!KINDS.contains(kind)) error = "Choose a valid type.";
         else if (!StaysServlet.validPoint(lat, lng)) error = "Click the map to mark the PG location.";
 
@@ -96,10 +99,11 @@ public class NewStayServlet extends HttpServlet {
         int legacyRent = rooms.stream().map(r -> (BigDecimal) r.get("rent")).min(Comparator.naturalOrder()).get()
                               .setScale(0, RoundingMode.CEILING).intValue();
 
-        long id = Db.insert("INSERT INTO stays (user_id, name, owner_name, owner_email, area, address, nearby_college, description, facilities, kind, rent, lat, lng, phone) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        long id = Db.insert("INSERT INTO stays (user_id, name, owner_name, owner_email, area, address, nearby_college, description, facilities, property_rules, faq, kind, rent, lat, lng, phone) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                             user.get("id"), name, owner, email.isEmpty() ? null : email, area,
                             address.isEmpty() ? null : address, college.isEmpty() ? null : college,
                             description.isEmpty() ? null : description, facilities.isEmpty() ? null : facilities,
+                            propertyRules.isEmpty() ? null : propertyRules, faq.isEmpty() ? null : faq,
                             kind, legacyRent, lat, lng, phone);
         Rooms.save(id, rooms);
         Images.save("stay", id, images);
