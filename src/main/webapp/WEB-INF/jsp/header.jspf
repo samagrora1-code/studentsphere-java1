@@ -15,6 +15,7 @@
   <nav id="menu" class="menu" aria-label="Main">
     <a href="${ctx}/stays"><i data-lucide="map-pin"></i>PG Finder</a>
     <a href="${ctx}/items"><i data-lucide="book-open"></i>Resources</a>
+    <a href="${ctx}/items/new"><i data-lucide="package-plus"></i>List Resources</a>
     <a href="${ctx}/stays/new"><i data-lucide="circle-plus"></i>List your PG</a>
     <span class="grow"></span>
     <c:choose>

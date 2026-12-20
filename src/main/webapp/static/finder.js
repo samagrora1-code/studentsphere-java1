@@ -1,28 +1,31 @@
 (function () {
-  var list = document.getElementById('stayResults'), mapEl = document.getElementById('map');
-  var listBtn = document.getElementById('listViewBtn'), mapBtn = document.getElementById('mapViewBtn');
-  function showMap(show) {
-    if (!list || !mapEl) return;
-    list.hidden = show; mapEl.hidden = !show;
-    listBtn.classList.toggle('active', !show); mapBtn.classList.toggle('active', show);
-    if (show && window.studentSphereFinderMap) setTimeout(function () { window.studentSphereFinderMap.invalidateSize(); }, 80);
-  }
-  if (listBtn) listBtn.addEventListener('click', function () { showMap(false); });
-  if (mapBtn) mapBtn.addEventListener('click', function () { showMap(true); });
+  // Location search for the finder: sorts results by distance (no map on this page).
   var form = document.getElementById('filter');
-  if (form) form.addEventListener('submit', function (event) {
-    var sort = form.querySelector('[name=sort]'), lat = document.getElementById('lat'), lng = document.getElementById('lng');
-    if (sort && sort.value === 'distance' && (!lat.value || !lng.value) && navigator.geolocation) {
-      event.preventDefault();
-      var msg = document.getElementById('msg'); msg.textContent = 'Getting your location to sort by distance…';
-      navigator.geolocation.getCurrentPosition(function (p) { lat.value = p.coords.latitude; lng.value = p.coords.longitude; form.submit(); }, function () { msg.textContent = 'Location unavailable. Use the location button or choose another sort order.'; }, { enableHighAccuracy: true, timeout: 10000 });
-    }
-  });
-  var locate = document.getElementById('locate');
-  if (locate) locate.addEventListener('click', function () {
-    var msg = document.getElementById('msg'), lat = document.getElementById('lat'), lng = document.getElementById('lng');
-    if (!navigator.geolocation) { msg.textContent = 'Location is not supported by this browser.'; return; }
-    msg.textContent = 'Finding your location…';
-    navigator.geolocation.getCurrentPosition(function (p) { lat.value = p.coords.latitude; lng.value = p.coords.longitude; document.getElementById('filter').submit(); }, function () { msg.textContent = 'Location unavailable. Search by area instead.'; }, { enableHighAccuracy: true, timeout: 10000 });
-  });
+  if (!form) return;
+  var lat = document.getElementById('lat'), lng = document.getElementById('lng'), msg = document.getElementById('msg');
+
+  document.getElementById('locate').onclick = function () {
+    msg.textContent = 'Finding you\u2026';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      lat.value = p.coords.latitude;
+      lng.value = p.coords.longitude;
+      form.submit();
+    }, function () {
+      msg.textContent = 'Location permission was denied. Type your area or college below and click "Set location".';
+    });
+  };
+  document.getElementById('manualGo').onclick = function () {
+    var q = document.getElementById('manual').value.trim();
+    if (!q) { msg.textContent = 'Type an area or college name first.'; return; }
+    msg.textContent = 'Searching\u2026';
+    fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&q=' + encodeURIComponent(q))
+      .then(function (r) { return r.json(); })
+      .then(function (a) {
+        if (!a.length) { msg.textContent = 'That place was not found. Try a more specific name.'; return; }
+        lat.value = a[0].lat;
+        lng.value = a[0].lon;
+        form.submit();
+      })
+      .catch(function () { msg.textContent = 'Place search is unavailable right now. Try again later.'; });
+  };
 })();

@@ -24,17 +24,4 @@ public class ItemsServlet extends HttpServlet {
         req.setAttribute("items", Db.query(sql.toString(), p.toArray()));
         Web.view(req, res, "items");
     }
-
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        Map<String, Object> user = Web.user(req);
-        if (user == null) { res.sendRedirect(req.getContextPath() + "/login"); return; }
-        ItemForm f = ItemForm.parse(req);
-        if (f.error != null) { req.setAttribute("error", f.error); doGet(req, res); return; }
-        long id = Db.insert("INSERT INTO items (user_id, name, category, item_type, item_condition, price, phone, description) VALUES (?,?,?,?,?,?,?,?)",
-                            user.get("id"), f.name, f.category, f.type, f.cond, f.price, f.phone,
-                            f.description.isEmpty() ? null : f.description);
-        Images.save("item", id, f.images);
-        res.sendRedirect(req.getContextPath() + "/items");
-    }
 }

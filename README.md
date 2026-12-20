@@ -78,6 +78,10 @@ one statement at a time.
 Per option: monthly rent, number of rooms available, room description (required); security deposit,
 refund policy and conditions are optional. Details page: /stays/view?id=ID. Editing a PG is not supported yet.
 
+## Resource listing
+Listing a resource is on its own page (top tab "List Resources", /items/new); Resource Exchange only browses.
+The PG finder shows PG cards in a list (no map); maps remain on the PG details and "List your PG" pages.
+
 ## Editing and Google Maps (Stage 6)
 Owners (and admins) can edit PGs at /stays/edit?id=ID and resources at /items/edit?id=ID. Run db/migration_stage6.sql.
 The details page shows a Google Maps view (no API key) with Get directions; owners can paste a full Google Maps link.

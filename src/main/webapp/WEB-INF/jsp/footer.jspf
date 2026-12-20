@@ -2,7 +2,7 @@
 <footer class="foot"><div class="wrap">
   <div><a class="brand" href="${ctx}/"><img src="${ctx}/static/logo.svg" alt="" width="32" height="32"><span>StudentSphere</span></a>
     <p>Find a PG, share study resources and connect with students near you.</p></div>
-  <div><h4>Explore</h4><a href="${ctx}/stays">PG Finder</a><a href="${ctx}/items">Resources</a><a href="${ctx}/stays/new">List your PG</a></div>
+  <div><h4>Explore</h4><a href="${ctx}/stays">PG Finder</a><a href="${ctx}/items">Resources</a><a href="${ctx}/items/new">List Resources</a><a href="${ctx}/stays/new">List your PG</a></div>
   <div><h4>Account</h4>
     <c:choose><c:when test="${not empty user}"><span>Signed in as <c:out value="${user.name}"/></span></c:when>
     <c:otherwise><a href="${ctx}/login">Login</a><a href="${ctx}/register">Sign up</a></c:otherwise></c:choose></div>

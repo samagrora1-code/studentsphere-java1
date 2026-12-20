@@ -3,7 +3,6 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <c:set var="title" value="PG &amp; Hostel Finder"/>
-<c:set var="leaflet" value="true"/>
 <%@ include file="/WEB-INF/jsp/header.jspf" %>
 <c:set var="facs" value=",${fn:join(paramValues.facility, ',')},"/>
 <div class="finder">
@@ -54,16 +53,12 @@
   <p id="msg" class="hint2" role="status"></p>
 </form>
 <p class="count"><c:out value="${fn:length(stays)}"/> PG result(s)</p>
-<div class="split">
-  <div class="split-list" id="listView">
-    <div class="grid"><c:forEach var="s" items="${stays}"><%@ include file="/WEB-INF/jsp/stay-card.jspf" %></c:forEach></div>
-    <c:if test="${empty stays}"><p class="card">No PGs match these filters. Try raising the rent limit or clearing some filters.</p></c:if>
-  </div>
-  <div class="split-map"><div id="map"></div><small class="maphint">Click a marker, then "View details".</small></div>
+<div id="listView">
+  <div class="grid"><c:forEach var="s" items="${stays}"><%@ include file="/WEB-INF/jsp/stay-card.jspf" %></c:forEach></div>
+  <c:if test="${empty stays}"><p class="card">No PGs match these filters. Try raising the rent limit or clearing some filters.</p></c:if>
 </div>
 </div>
 <h2 class="sub">Own a PG or hostel?</h2>
 <p><a class="btn" href="${ctx}/stays/new">List your PG</a></p>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="${ctx}/static/map.js"></script>
+<script src="${ctx}/static/finder.js"></script>
 <%@ include file="/WEB-INF/jsp/footer.jspf" %>
