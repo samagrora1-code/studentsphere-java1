@@ -183,3 +183,28 @@ textarea,input,select{max-width:100%}
 .tabs{display:flex;gap:8px;margin:12px 0}
 #gmap iframe{width:100%;height:380px;border:0;border-radius:var(--r);display:block}
 .col>div>.btn{margin-right:8px}
+
+
+/* PG Finder layout refinement */
+.finder-page{width:100%;max-width:1000px;margin:0 auto}
+.finder-title{font-size:clamp(1.8rem,3.2vw,2.5rem);margin:0 0 16px;text-align:left}
+.finder-page .filters{width:100%;margin:0 0 18px;padding:18px}
+.finder-page .frow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.finder-page .frow input,.finder-page .frow select{width:100%;min-width:0;flex:initial}
+.finder-page .frow:last-of-type{display:flex;flex-wrap:wrap;align-items:center}
+.finder-page .frow:last-of-type .btn{flex:0 0 auto;min-height:40px;white-space:nowrap}
+.finder-page .frow input#manual{flex:1 1 180px;min-width:160px}
+.finder-page .facs{margin:4px 0 12px}
+.finder-page .checks{padding:8px 0 2px}
+.finder-page .viewbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}
+.finder-page .viewbar>div{display:flex;align-items:center;gap:8px}
+.finder-page .viewbar .btn{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:112px;min-height:40px;height:40px;padding:8px 14px;line-height:1.2;white-space:nowrap;flex:none}
+.finder-page .viewbar small{color:var(--muted);white-space:nowrap}
+#mapView[hidden]{display:none!important}
+#mapView{width:100%;margin:0}
+#mapView #map{width:100%;height:clamp(300px,42vw,460px);margin:0 0 8px;overflow:hidden}
+#mapView>small{display:block;color:var(--muted);margin-top:6px}
+.finder-page #listView{width:100%}
+.finder-page #listView .grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+@media(max-width:760px){.finder-page .frow{grid-template-columns:repeat(2,minmax(0,1fr))}.finder-page .filters{padding:14px}}
+@media(max-width:520px){.finder-title{text-align:left}.finder-page .frow{grid-template-columns:1fr}.finder-page .frow:last-of-type{display:grid;grid-template-columns:1fr 1fr}.finder-page .frow:last-of-type #manual{grid-column:1/-1}.finder-page .frow:last-of-type .btn{width:100%;min-width:0}.finder-page .viewbar{align-items:flex-start}.finder-page .viewbar>div{flex-wrap:wrap}.finder-page .viewbar .btn{min-width:0;flex:1 1 auto}#mapView #map{height:320px}}

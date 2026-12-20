@@ -6,7 +6,8 @@
 <c:set var="leaflet" value="true"/>
 <%@ include file="/WEB-INF/jsp/header.jspf" %>
 <c:set var="facs" value=",${fn:join(paramValues.facility, ',')},"/>
-<h1>PG &amp; Hostel Finder</h1>
+<section class="finder-page">
+<h1 class="finder-title">PG &amp; Hostel Finder</h1>
 <form method="get" action="${ctx}/stays" class="filters card" id="filter">
   <input type="hidden" name="lat" id="lat" value="<c:out value='${param.lat}'/>">
   <input type="hidden" name="lng" id="lng" value="<c:out value='${param.lng}'/>">
@@ -62,6 +63,7 @@
   <c:if test="${empty stays}"><p class="card">No PGs match these filters. Try raising the rent limit or clearing some filters.</p></c:if>
 </div>
 <div id="mapView" hidden><div id="map"></div><small>Click a marker, then "View details".</small></div>
+</section>
 <h2 class="sub">Own a PG or hostel?</h2>
 <p><a class="btn" href="${ctx}/stays/new">List your PG</a></p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
