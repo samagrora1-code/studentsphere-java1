@@ -19,9 +19,9 @@
     </ul>
   </div>
   <div class="hero-art">
-    <figure class="art main"><img src="${ctx}/static/img/hero-campus.jpg" alt="Students on campus" onerror="this.onerror=null;this.src='${ctx}/static/samples/pg-room.svg'"></figure>
-    <figure class="art"><img src="${ctx}/static/samples/books.svg" alt=""><figcaption>Books and notes</figcaption></figure>
-    <figure class="art"><img src="${ctx}/static/samples/map.svg" alt=""><figcaption>Stays near you</figcaption></figure>
+    <figure class="art main"><span class="ph"><i data-lucide="building-2"></i></span><img src="${ctx}/static/img/hero.jpg" alt="Students in a modern hostel study room" onerror="this.remove()"></figure>
+    <figure class="art"><span class="ph"><i data-lucide="book-open"></i></span><img src="${ctx}/static/img/books.jpg" alt="" onerror="this.remove()"><figcaption>Books and notes</figcaption></figure>
+    <figure class="art"><span class="ph"><i data-lucide="bed-double"></i></span><img src="${ctx}/static/img/hostel.jpg" alt="" onerror="this.remove()"><figcaption>Student stays</figcaption></figure>
   </div>
 </section>
 
@@ -34,10 +34,10 @@
 <section class="sec">
   <div class="sec-head"><h2>Popular academic resources</h2><a href="${ctx}/items">View all resources</a></div>
   <div class="grid tiles">
-    <a class="tile" href="${ctx}/items?q=Books"><img src="${ctx}/static/samples/books.svg" alt="" loading="lazy"><span>Books</span></a>
-    <a class="tile" href="${ctx}/items?q=Stationery"><img src="${ctx}/static/samples/stationery.svg" alt="" loading="lazy"><span>Stationery</span></a>
-    <a class="tile" href="${ctx}/items?q=Electronics"><img src="${ctx}/static/samples/electronics.svg" alt="" loading="lazy"><span>Electronics</span></a>
-    <a class="tile" href="${ctx}/stays"><img src="${ctx}/static/samples/hostel.svg" alt="" loading="lazy"><span>PGs and hostels</span></a>
+    <a class="tile" href="${ctx}/items?q=Books"><span class="ph"><i data-lucide="book-open"></i></span><img src="${ctx}/static/img/books.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="lbl">Books</span></a>
+    <a class="tile" href="${ctx}/items?q=Stationery"><span class="ph"><i data-lucide="pencil"></i></span><img src="${ctx}/static/img/stationery.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="lbl">Stationery</span></a>
+    <a class="tile" href="${ctx}/items?q=Electronics"><span class="ph"><i data-lucide="calculator"></i></span><img src="${ctx}/static/img/electronics.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="lbl">Electronics</span></a>
+    <a class="tile" href="${ctx}/stays"><span class="ph"><i data-lucide="building-2"></i></span><img src="${ctx}/static/img/hostel.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="lbl">PGs and hostels</span></a>
   </div>
   <h3 class="sub">Latest from students</h3>
   <div class="grid"><c:forEach var="it" items="${fresh}"><%@ include file="/WEB-INF/jsp/item-card.jspf" %></c:forEach></div>

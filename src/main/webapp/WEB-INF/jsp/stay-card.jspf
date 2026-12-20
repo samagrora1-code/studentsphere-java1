@@ -1,14 +1,17 @@
-<div class="card stay" data-lat="${s.lat}" data-lng="${s.lng}" data-name="<c:out value='${s.name}'/>">
-  <c:if test="${not empty s.photo_ids}">
-    <c:forTokens items="${s.photo_ids}" delims="," var="pid" varStatus="st"><c:if test="${st.first}"><img class="thumb" loading="lazy" alt="" src="${ctx}/img?id=${pid}"></c:if></c:forTokens>
-    <c:if test="${s.photo_count > 1}"><div class="minis"><c:forTokens items="${s.photo_ids}" delims="," var="pid"><img class="mini" loading="lazy" alt="Photo" src="${ctx}/img?id=${pid}"></c:forTokens></div></c:if>
-  </c:if>
+<div class="card stay" data-lat="${s.lat}" data-lng="${s.lng}" data-name="<c:out value='${s.name}'/>" data-href="${ctx}/stays/view?id=${s.id}">
+  <c:choose>
+    <c:when test="${not empty s.photo_ids}">
+      <c:forTokens items="${s.photo_ids}" delims="," var="pid" varStatus="st"><c:if test="${st.first}"><a href="${ctx}/stays/view?id=${s.id}"><img class="thumb" loading="lazy" alt="" src="${ctx}/img?id=${pid}"></a></c:if></c:forTokens>
+    </c:when>
+    <c:otherwise><div class="thumb ph"><i data-lucide="building-2"></i><span>No photos yet</span></div></c:otherwise>
+  </c:choose>
   <small><c:out value="${s.kind}"/></small>
   <h3><c:out value="${s.name}"/></h3>
   <p><c:if test="${not empty s.address}"><c:out value="${s.address}"/><br></c:if><c:out value="${s.area}"/>, Bengaluru
      <c:if test="${not empty s.nearby_college}"><br>Near <c:out value="${s.nearby_college}"/></c:if>
      <c:if test="${not empty s.owner_name}"><br>Owner: <c:out value="${s.owner_name}"/></c:if>
      <c:if test="${not empty s.dist}"><br><b><fmt:formatNumber value="${s.dist}" maxFractionDigits="1"/> km away</b></c:if></p>
+  <p class="from">From <b>&#8377;<fmt:formatNumber value="${s.min_rent}"/></b> / month</p>
   <div class="rooms">
     <c:choose>
       <c:when test="${not empty s.rooms}">
@@ -33,6 +36,7 @@
     <a class="btn alt" href="https://wa.me/91<c:out value='${s.phone}'/>">WhatsApp</a>
   </c:if>
   <c:if test="${not empty user and (user.admin or user.id == s.user_id)}">
+    <a class="btn alt" href="${ctx}/stays/edit?id=${s.id}">Edit</a>
     <form method="post" action="${ctx}/delete" class="inline" onsubmit="return confirm('Delete this listing?')">
       <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
       <input type="hidden" name="type" value="stay"><input type="hidden" name="id" value="${s.id}">

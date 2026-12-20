@@ -5,6 +5,7 @@
   </c:if>
   <small class="meta"><c:out value="${it.type}"/> <span class="sep" aria-hidden="true">|</span> <c:out value="${it.category}"/> <span class="sep" aria-hidden="true">|</span> <c:out value="${it.cond}"/></small>
   <h3><c:out value="${it.name}"/></h3>
+  <c:if test="${not empty it.description}"><p class="desc clamp3"><c:out value="${it.description}"/></p></c:if>
   <p><c:choose>
     <c:when test="${it.price == 0}">Free</c:when>
     <c:otherwise>&#8377;<fmt:formatNumber value="${it.price}"/></c:otherwise>
@@ -18,6 +19,7 @@
     <c:otherwise><small>Log in to see contact options</small></c:otherwise>
   </c:choose>
   <c:if test="${not empty user and (user.admin or user.id == it.user_id)}">
+    <a class="btn alt" href="${ctx}/items/edit?id=${it.id}">Edit</a>
     <form method="post" action="${ctx}/delete" class="inline" onsubmit="return confirm('Delete this listing?')">
       <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
       <input type="hidden" name="type" value="item"><input type="hidden" name="id" value="${it.id}">

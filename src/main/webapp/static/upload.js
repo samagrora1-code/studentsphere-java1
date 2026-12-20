@@ -1,5 +1,5 @@
 (function () {
-  var MAX_PHOTOS = 4, MAX_BYTES = 250000;
+  var MAX_BYTES = 250000;
 
   // Shrinks one photo to a JPEG data URL under MAX_BYTES.
   function shrink(file) {
@@ -32,12 +32,17 @@
     });
   }
 
-  document.querySelectorAll('input[type=file][data-photos]').forEach(function (input) {
-    var form = input.form, box = form.querySelector('.previews'), hint = form.querySelector('.hint'), photos = [];
+  // Each .photo-field has its own file input, previews and hidden inputs named data-name (max data-max photos).
+  document.querySelectorAll('.photo-field').forEach(function (field) {
+    var name = field.dataset.name, total = Number(field.dataset.max) || 4;
+    var input = field.querySelector('input[type=file]'), box = field.querySelector('.previews'), hint = field.querySelector('.hint');
+    var photos = [];
+    // Photos already saved (edit forms) use up part of the allowance unless they are ticked for removal.
+    function cap() { return total - field.querySelectorAll('.existing input[type=checkbox]:not(:checked)').length; }
 
     function render() {
       box.textContent = '';
-      form.querySelectorAll('input.photo-data').forEach(function (n) { n.remove(); });
+      field.querySelectorAll('input.photo-data').forEach(function (n) { n.remove(); });
       photos.forEach(function (data, i) {
         var wrap = document.createElement('span');
         wrap.className = 'pv';
@@ -54,18 +59,17 @@
         box.appendChild(wrap);
         var h = document.createElement('input');
         h.type = 'hidden';
-        h.name = 'image';
+        h.name = name;
         h.className = 'photo-data';
         h.value = data;
-        form.appendChild(h);
+        field.appendChild(h);
       });
-      hint.textContent = photos.length + ' of ' + MAX_PHOTOS + ' photos';
-      input.disabled = photos.length >= MAX_PHOTOS;
+      hint.textContent = photos.length + ' new photo(s), room for ' + Math.max(0, cap()) + ' in total';
+      input.disabled = photos.length >= cap();
     }
 
     input.addEventListener('change', function () {
-      var room = MAX_PHOTOS - photos.length;
-      var files = Array.prototype.slice.call(input.files, 0, room);
+      var files = Array.prototype.slice.call(input.files, 0, Math.max(0, cap() - photos.length));
       var skipped = input.files.length > files.length;
       input.value = '';
       files.reduce(function (p, f) {
@@ -74,9 +78,10 @@
         });
       }, Promise.resolve()).then(function () {
         render();
-        if (skipped) alert('You can add up to ' + MAX_PHOTOS + ' photos.');
+        if (skipped) alert('You can add up to ' + total + ' photos here. Tick Remove on saved photos to free space.');
       });
     });
+    field.querySelectorAll('.existing input[type=checkbox]').forEach(function (cb) { cb.addEventListener('change', render); });
     render();
   });
 })();

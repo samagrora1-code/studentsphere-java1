@@ -6,9 +6,9 @@ import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
 
-/** Checks an uploaded photo (a JPEG sent as a data URL by upload.js). */
+/** Checks and stores uploaded photos (JPEGs sent as data URLs by upload.js). */
 public final class Images {
-    private static final int MAX_BYTES = 500_000, MAX_SIDE = 2000;
+    private static final int MAX_BYTES = 500_000, MAX_SIDE = 2000, MAX_PHOTOS = 4;
     private static final String PREFIX = "data:image/jpeg;base64,";
 
     static { ImageIO.setUseCache(false); }
@@ -19,25 +19,48 @@ public final class Images {
         return new IllegalArgumentException("That photo could not be used. Choose a smaller JPG or PNG photo.");
     }
 
-    private static final int MAX_PHOTOS = 4;
+    public static List<byte[]> parseAll(String[] raws) { return parseAll(raws, MAX_PHOTOS); }
 
-    /** Checks every submitted photo (at most 4). Empty or missing values are skipped. */
-    public static List<byte[]> parseAll(String[] raws) {
+    /** Checks every submitted photo. Empty or missing values are skipped. */
+    public static List<byte[]> parseAll(String[] raws, int max) {
         List<byte[]> out = new ArrayList<>();
         if (raws == null) return out;
         for (String r : raws) {
             if (r == null || r.trim().isEmpty()) continue;
-            if (out.size() >= MAX_PHOTOS) throw new IllegalArgumentException("You can add up to 4 photos.");
+            if (out.size() >= max) throw new IllegalArgumentException("You can add up to " + max + " photos here.");
             out.add(parse(r.trim()));
         }
         return out;
     }
 
-    /** Stores the photos for a listing, in order. */
-    public static void save(String ownerType, long ownerId, List<byte[]> images) {
+    /** Next free position for the property photos of an owner. */
+    public static int nextPos(String ownerType, long ownerId) {
+        Object n = Db.query("SELECT COALESCE(MAX(pos), -1) + 1 AS n FROM photos WHERE owner_type = ? AND owner_id = ? AND room_id IS NULL",
+                            ownerType, ownerId).get(0).get("n");
+        return ((Number) n).intValue();
+    }
+
+    public static int nextRoomPos(long roomId) {
+        Object n = Db.query("SELECT COALESCE(MAX(pos), -1) + 1 AS n FROM photos WHERE room_id = ?", roomId).get(0).get("n");
+        return ((Number) n).intValue();
+    }
+
+    public static void save(String ownerType, long ownerId, List<byte[]> images) { save(ownerType, ownerId, images, 0); }
+
+    public static void save(String ownerType, long ownerId, List<byte[]> images, int start) {
         for (int i = 0; i < images.size(); i++) {
             Db.update("INSERT INTO photos (owner_type, owner_id, pos, data) VALUES (?,?,?,?)",
-                      ownerType, ownerId, i, images.get(i));
+                      ownerType, ownerId, start + i, images.get(i));
+        }
+    }
+
+    /** Stores photos of one room option (shown only on that room's card). */
+    public static void saveRoom(long stayId, long roomId, List<byte[]> images) { saveRoom(stayId, roomId, images, 0); }
+
+    public static void saveRoom(long stayId, long roomId, List<byte[]> images, int start) {
+        for (int i = 0; i < images.size(); i++) {
+            Db.update("INSERT INTO photos (owner_type, owner_id, room_id, pos, data) VALUES ('stay', ?, ?, ?, ?)",
+                      stayId, roomId, start + i, images.get(i));
         }
     }
 

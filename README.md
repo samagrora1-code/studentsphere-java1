@@ -77,3 +77,17 @@ one statement at a time.
 ## Sharing options, final form
 Per option: monthly rent, number of rooms available, room description (required); security deposit,
 refund policy and conditions are optional. Details page: /stays/view?id=ID. Editing a PG is not supported yet.
+
+## Editing and Google Maps (Stage 6)
+Owners (and admins) can edit PGs at /stays/edit?id=ID and resources at /items/edit?id=ID. Run db/migration_stage6.sql.
+The details page shows a Google Maps view (no API key) with Get directions; owners can paste a full Google Maps link.
+
+## Photos (Stage 5)
+The site no longer ships illustrations. Put your own licensed photographs here (JPG, landscape, about 1400 px wide):
+  src/main/webapp/static/img/hero.jpg         (modern hostel or study room)
+  src/main/webapp/static/img/books.jpg        (engineering textbooks)
+  src/main/webapp/static/img/stationery.jpg   (notebooks, pens)
+  src/main/webapp/static/img/electronics.jpg  (calculators, laptops)
+  src/main/webapp/static/img/hostel.jpg       (hostel building or bedroom)
+Until a file exists, a plain blue tile with an icon is shown. Real PG photos always come from owner uploads.
+Migration for this stage: db/migration_stage5.sql (room photos, owner notes, property rules).

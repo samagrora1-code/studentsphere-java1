@@ -1,27 +1,69 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<c:set var="title" value="PG & Hostel Finder"/>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:set var="title" value="PG &amp; Hostel Finder"/>
 <c:set var="leaflet" value="true"/>
 <%@ include file="/WEB-INF/jsp/header.jspf" %>
+<c:set var="facs" value=",${fn:join(paramValues.facility, ',')},"/>
 <h1>PG &amp; Hostel Finder</h1>
-<form method="get" action="${ctx}/stays" class="row" id="filter">
+<form method="get" action="${ctx}/stays" class="filters card" id="filter">
   <input type="hidden" name="lat" id="lat" value="<c:out value='${param.lat}'/>">
   <input type="hidden" name="lng" id="lng" value="<c:out value='${param.lng}'/>">
-  <button type="button" class="btn" id="locate">Use my current location</button>
-  <input name="area" placeholder="Area, e.g. HSR" value="<c:out value='${param.area}'/>">
-  <input name="max" type="number" min="0" placeholder="Max rent &#8377;" value="<c:out value='${param.max}'/>">
-  <button class="btn alt">Search</button>
-  <span id="msg" role="status"></span>
+  <div class="frow">
+    <input name="area" placeholder="Search by location" value="<c:out value='${param.area}'/>">
+    <input name="college" placeholder="Nearby college" value="<c:out value='${param.college}'/>">
+    <input name="max" type="number" min="0" placeholder="Max monthly rent &#8377;" value="<c:out value='${param.max}'/>">
+    <input name="maxdep" type="number" min="0" placeholder="Max security deposit &#8377;" value="<c:out value='${param.maxdep}'/>">
+  </div>
+  <div class="frow">
+    <select name="sharing" aria-label="Sharing type">
+      <option value="">Any sharing</option>
+      <option value="1" <c:if test="${param.sharing == '1'}">selected</c:if>>1 Sharing</option>
+      <option value="2" <c:if test="${param.sharing == '2'}">selected</c:if>>2 Sharing</option>
+      <option value="3" <c:if test="${param.sharing == '3'}">selected</c:if>>3 Sharing</option>
+    </select>
+    <select name="gender" aria-label="Category">
+      <option value="">Boys / Girls / Co-living</option>
+      <c:forTokens items="Boys,Girls,Co-living" delims="," var="g"><option <c:if test="${param.gender == g}">selected</c:if>>${g}</option></c:forTokens>
+    </select>
+    <select name="sort" aria-label="Sort by">
+      <option value="">Newest first</option>
+      <option value="rent_asc" <c:if test="${param.sort == 'rent_asc'}">selected</c:if>>Lowest rent</option>
+      <option value="rent_desc" <c:if test="${param.sort == 'rent_desc'}">selected</c:if>>Highest rent</option>
+      <option value="distance" <c:if test="${param.sort == 'distance'}">selected</c:if>>Nearest to me</option>
+    </select>
+  </div>
+  <details class="facs" <c:if test="${fn:length(paramValues.facility) > 0}">open</c:if>>
+    <summary>Facilities and amenities</summary>
+    <div class="checks">
+      <c:forTokens items="Wi-Fi,Food,Laundry,Parking,Housekeeping,Water Supply,Security,Study Area" delims="," var="f">
+        <c:set var="needle" value=",${f},"/>
+        <label class="chk"><input type="checkbox" name="facility" value="${f}" <c:if test="${fn:contains(facs, needle)}">checked</c:if>> ${f}</label>
+      </c:forTokens>
+    </div>
+  </details>
+  <div class="frow">
+    <button class="btn"><i data-lucide="search"></i>Search</button>
+    <a class="btn alt" href="${ctx}/stays">Clear</a>
+    <button type="button" class="btn alt" id="locate"><i data-lucide="locate-fixed"></i>Use my location</button>
+    <input id="manual" placeholder="Or type your area or college" aria-label="Your location">
+    <button type="button" class="btn alt" id="manualGo">Set location</button>
+  </div>
+  <p id="msg" class="hint2" role="status"></p>
 </form>
-<div id="map"></div>
-<div class="grid">
-  <c:forEach var="s" items="${stays}"><%@ include file="/WEB-INF/jsp/stay-card.jspf" %></c:forEach>
+<div class="viewbar">
+  <div><button type="button" class="btn" id="vlist"><i data-lucide="layout-grid"></i>List view</button>
+       <button type="button" class="btn alt" id="vmap"><i data-lucide="map"></i>Map view</button></div>
+  <small><c:out value="${fn:length(stays)}"/> result(s)</small>
 </div>
-<c:if test="${empty stays}"><p>No stays match. Raise the rent limit or change the area.</p></c:if>
-<h2>Own a PG or hostel?</h2>
+<div id="listView">
+  <div class="grid"><c:forEach var="s" items="${stays}"><%@ include file="/WEB-INF/jsp/stay-card.jspf" %></c:forEach></div>
+  <c:if test="${empty stays}"><p class="card">No PGs match these filters. Try raising the rent limit or clearing some filters.</p></c:if>
+</div>
+<div id="mapView" hidden><div id="map"></div><small>Click a marker, then "View details".</small></div>
+<h2 class="sub">Own a PG or hostel?</h2>
 <p><a class="btn" href="${ctx}/stays/new">List your PG</a></p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="${ctx}/static/map.js"></script>
-<script src="${ctx}/static/upload.js"></script>
 <%@ include file="/WEB-INF/jsp/footer.jspf" %>

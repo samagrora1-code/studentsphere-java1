@@ -18,6 +18,16 @@
   map.on('click', function (e) { setPoint(e.latlng.lat, e.latlng.lng, false); });
   if (latEl.value && lngEl.value) setPoint(Number(latEl.value), Number(lngEl.value), true);
 
+  var link = document.getElementById('maplink');
+  if (link && window.Geo) {
+    link.addEventListener('input', function () {
+      var text = link.value.trim();
+      if (!text) return;
+      var c = Geo.parseMapsLink(text);
+      if (c) setPoint(c.lat, c.lng, true);
+      else msg.textContent = 'No location found in this link. Use a full Google Maps link, or click the map.';
+    });
+  }
   document.getElementById('here').onclick = function () {
     msg.textContent = 'Finding you\u2026';
     navigator.geolocation.getCurrentPosition(function (p) {

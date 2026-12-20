@@ -30,6 +30,13 @@ final class Web {
         return s == null ? null : (Map<String, Object>) s.getAttribute("user");
     }
 
+    /** The owner of a listing, or an admin, may edit or delete it. */
+    static boolean canEdit(Map<String, Object> user, Object ownerId) {
+        if (user == null) return false;
+        if (Boolean.TRUE.equals(user.get("admin"))) return true;
+        return ownerId != null && ((Number) ownerId).longValue() == ((Number) user.get("id")).longValue();
+    }
+
     static void view(HttpServletRequest req, HttpServletResponse res, String jsp) throws ServletException, IOException {
         req.getRequestDispatcher("/WEB-INF/jsp/" + jsp + ".jsp").forward(req, res);
     }
