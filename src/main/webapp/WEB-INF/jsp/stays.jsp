@@ -6,7 +6,8 @@
 <c:set var="leaflet" value="true"/>
 <%@ include file="/WEB-INF/jsp/header.jspf" %>
 <c:set var="facs" value=",${fn:join(paramValues.facility, ',')},"/>
-<div class="finder-heading"><h1>PG &amp; Hostel Finder</h1><p>Search, filter and discover student accommodation near you.</p></div>
+<div class="finder">
+<h1>PG &amp; Hostel Finder</h1>
 <form method="get" action="${ctx}/stays" class="filters card" id="filter">
   <input type="hidden" name="lat" id="lat" value="<c:out value='${param.lat}'/>">
   <input type="hidden" name="lng" id="lng" value="<c:out value='${param.lng}'/>">
@@ -43,7 +44,7 @@
       </c:forTokens>
     </div>
   </details>
-  <div class="frow">
+  <div class="frow actions">
     <button class="btn"><i data-lucide="search"></i>Search</button>
     <a class="btn alt" href="${ctx}/stays">Clear</a>
     <button type="button" class="btn alt" id="locate"><i data-lucide="locate-fixed"></i>Use my location</button>
@@ -52,25 +53,14 @@
   </div>
   <p id="msg" class="hint2" role="status"></p>
 </form>
-<div class="viewbar">
-  <div class="view-switch" role="group" aria-label="PG results layout">
-    <button type="button" class="btn" id="vboth" aria-pressed="true"><i data-lucide="columns-2"></i>Split view</button>
-    <button type="button" class="btn alt" id="vlist" aria-pressed="false"><i data-lucide="layout-grid"></i>List view</button>
-    <button type="button" class="btn alt" id="vmap" aria-pressed="false"><i data-lucide="map"></i>Map view</button>
-  </div>
-  <small><c:out value="${fn:length(stays)}"/> PG result(s)</small>
-</div>
-<div class="results-layout" id="resultsLayout">
-  <section id="listView" aria-label="PG listings">
+<p class="count"><c:out value="${fn:length(stays)}"/> PG result(s)</p>
+<div class="split">
+  <div class="split-list" id="listView">
     <div class="grid"><c:forEach var="s" items="${stays}"><%@ include file="/WEB-INF/jsp/stay-card.jspf" %></c:forEach></div>
     <c:if test="${empty stays}"><p class="card">No PGs match these filters. Try raising the rent limit or clearing some filters.</p></c:if>
-  </section>
-  <section id="mapView" aria-label="PG locations">
-    <div class="map-panel">
-      <div class="map-panel-head"><b>PG locations</b><span>Choose a marker to view details</span></div>
-      <div id="map"></div>
-    </div>
-  </section>
+  </div>
+  <div class="split-map"><div id="map"></div><small class="maphint">Click a marker, then "View details".</small></div>
+</div>
 </div>
 <h2 class="sub">Own a PG or hostel?</h2>
 <p><a class="btn" href="${ctx}/stays/new">List your PG</a></p>
