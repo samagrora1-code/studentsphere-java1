@@ -77,16 +77,3 @@ one statement at a time.
 ## Sharing options, final form
 Per option: monthly rent, number of rooms available, room description (required); security deposit,
 refund policy and conditions are optional. Details page: /stays/view?id=ID. Editing a PG is not supported yet.
-
-
-## PG Finder redesign update
-
-This update adds a professional PG details layout, a Leaflet map on each PG details page, map/list switching on the PG Finder, location-based directions and distance, additional PG search filters, professional homepage/resource category photo assets, and optional owner-provided property rules and FAQs. Existing PG listings and room-sharing records are preserved.
-
-### Database migration
-
-Before deploying this update to an existing TiDB database, back up the database and run `db/migration_pg_finder_upgrade.sql` once against the `studentsphere` database. It adds nullable `property_rules` and `faq` columns to `stays`; existing rows are not deleted or overwritten. Fresh installations should use the updated `db/schema.sql`.
-
-### Map and image notes
-
-PG map markers use the coordinates already saved for each listing. The owner listing form continues to use the map picker to select coordinates. Nearby-place shortcuts open Google Maps searches; they do not claim that a nearby place or distance has been independently verified. The new homepage/category images are generated photo-style illustrations for category presentation, not photographs of a specific listed property. Actual PG listing photos continue to come from owner uploads.

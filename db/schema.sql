@@ -34,8 +34,6 @@ CREATE TABLE stays (
   nearby_college VARCHAR(120) NULL,
   description VARCHAR(1000) NULL,
   facilities VARCHAR(200) NULL,
-  property_rules VARCHAR(1000) NULL,
-  faq TEXT NULL,
   kind VARCHAR(20) NOT NULL,
   rent INT NOT NULL,
   lat DOUBLE NOT NULL,

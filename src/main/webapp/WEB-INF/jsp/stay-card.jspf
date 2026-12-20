@@ -1,4 +1,4 @@
-<div class="card stay" data-lat="${s.lat}" data-lng="${s.lng}" data-name="<c:out value='${s.name}'/>" data-url="${ctx}/stays/view?id=${s.id}">
+<div class="card stay" data-lat="${s.lat}" data-lng="${s.lng}" data-name="<c:out value='${s.name}'/>">
   <c:if test="${not empty s.photo_ids}">
     <c:forTokens items="${s.photo_ids}" delims="," var="pid" varStatus="st"><c:if test="${st.first}"><img class="thumb" loading="lazy" alt="" src="${ctx}/img?id=${pid}"></c:if></c:forTokens>
     <c:if test="${s.photo_count > 1}"><div class="minis"><c:forTokens items="${s.photo_ids}" delims="," var="pid"><img class="mini" loading="lazy" alt="Photo" src="${ctx}/img?id=${pid}"></c:forTokens></div></c:if>

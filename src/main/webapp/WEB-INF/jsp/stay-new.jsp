@@ -24,9 +24,6 @@
   <input name="address" placeholder="Full address or landmark (optional)" maxlength="200" value="<c:out value='${param.address}'/>">
   <input name="college" placeholder="Nearby college (optional)" maxlength="120" value="<c:out value='${param.college}'/>">
   <textarea name="description" placeholder="Describe your PG (optional)" maxlength="1000"><c:out value="${param.description}"/></textarea>
-  <h3>Property rules and FAQs (optional)</h3>
-  <label class="fld">Property rules<textarea name="propertyRules" maxlength="1000" placeholder="Add check-in timings, visitor policy, smoking rules or other owner-provided rules."><c:out value="${param.propertyRules}"/></textarea></label>
-  <label class="fld">Frequently asked questions<textarea name="faq" maxlength="2000" placeholder="Write one question and answer per line, for example: Is food included? — Mention your actual policy."><c:out value="${param.faq}"/></textarea></label>
 
   <h3>Facilities</h3>
   <div class="checks">
