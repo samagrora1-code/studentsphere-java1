@@ -6,8 +6,7 @@
 <c:set var="leaflet" value="true"/>
 <%@ include file="/WEB-INF/jsp/header.jspf" %>
 <c:set var="facs" value=",${fn:join(paramValues.facility, ',')},"/>
-<section class="finder-page">
-<h1 class="finder-title">PG &amp; Hostel Finder</h1>
+<div class="finder-heading"><h1>PG &amp; Hostel Finder</h1><p>Search, filter and discover student accommodation near you.</p></div>
 <form method="get" action="${ctx}/stays" class="filters card" id="filter">
   <input type="hidden" name="lat" id="lat" value="<c:out value='${param.lat}'/>">
   <input type="hidden" name="lng" id="lng" value="<c:out value='${param.lng}'/>">
@@ -54,16 +53,25 @@
   <p id="msg" class="hint2" role="status"></p>
 </form>
 <div class="viewbar">
-  <div><button type="button" class="btn" id="vlist"><i data-lucide="layout-grid"></i>List view</button>
-       <button type="button" class="btn alt" id="vmap"><i data-lucide="map"></i>Map view</button></div>
-  <small><c:out value="${fn:length(stays)}"/> result(s)</small>
+  <div class="view-switch" role="group" aria-label="PG results layout">
+    <button type="button" class="btn" id="vboth" aria-pressed="true"><i data-lucide="columns-2"></i>Split view</button>
+    <button type="button" class="btn alt" id="vlist" aria-pressed="false"><i data-lucide="layout-grid"></i>List view</button>
+    <button type="button" class="btn alt" id="vmap" aria-pressed="false"><i data-lucide="map"></i>Map view</button>
+  </div>
+  <small><c:out value="${fn:length(stays)}"/> PG result(s)</small>
 </div>
-<div id="listView">
-  <div class="grid"><c:forEach var="s" items="${stays}"><%@ include file="/WEB-INF/jsp/stay-card.jspf" %></c:forEach></div>
-  <c:if test="${empty stays}"><p class="card">No PGs match these filters. Try raising the rent limit or clearing some filters.</p></c:if>
+<div class="results-layout" id="resultsLayout">
+  <section id="listView" aria-label="PG listings">
+    <div class="grid"><c:forEach var="s" items="${stays}"><%@ include file="/WEB-INF/jsp/stay-card.jspf" %></c:forEach></div>
+    <c:if test="${empty stays}"><p class="card">No PGs match these filters. Try raising the rent limit or clearing some filters.</p></c:if>
+  </section>
+  <section id="mapView" aria-label="PG locations">
+    <div class="map-panel">
+      <div class="map-panel-head"><b>PG locations</b><span>Choose a marker to view details</span></div>
+      <div id="map"></div>
+    </div>
+  </section>
 </div>
-<div id="mapView" hidden><div id="map"></div><small>Click a marker, then "View details".</small></div>
-</section>
 <h2 class="sub">Own a PG or hostel?</h2>
 <p><a class="btn" href="${ctx}/stays/new">List your PG</a></p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
