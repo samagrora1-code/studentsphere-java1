@@ -10,7 +10,7 @@
     <c:forEach var="t" items="Sale,Donation,Exchange"><option <c:if test="${param.type == t}">selected</c:if>>${t}</option></c:forEach></select>
   <select name="cond"><option value="">Any condition</option>
     <c:forEach var="t" items="New,Like New,Good"><option <c:if test="${param.cond == t}">selected</c:if>>${t}</option></c:forEach></select>
-  <input name="max" type="number" min="0" placeholder="Max price ₹" value="<c:out value='${param.max}'/>">
+  <input name="max" type="number" min="0" placeholder="Max price &#8377;" value="<c:out value='${param.max}'/>">
   <button class="btn">Search</button>
 </form>
 <div class="grid">
@@ -26,7 +26,7 @@
   <select name="category"><option>Books</option><option>Stationery</option><option>Electronics</option><option>Other</option></select>
   <select name="type"><option>Sale</option><option>Donation</option><option>Exchange</option></select>
   <select name="cond"><option>New</option><option>Like New</option><option>Good</option></select>
-  <input name="price" type="number" min="0" placeholder="Price in ₹" required>
+  <input name="price" type="number" min="0" placeholder="Price in &#8377;" required>
   <input name="phone" type="tel" pattern="[0-9]{10}" placeholder="10-digit phone" required>
   <label>Photos (optional, up to 4) <input type="file" accept="image/*" multiple data-photos></label>
   <span class="previews"></span> <small class="hint"></small>

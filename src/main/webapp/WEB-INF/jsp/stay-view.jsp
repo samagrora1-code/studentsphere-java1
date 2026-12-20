@@ -14,7 +14,7 @@
     <h1 class="h1s"><c:out value="${s.name}"/></h1>
     <p><c:if test="${not empty s.address}"><c:out value="${s.address}"/><br></c:if><c:out value="${s.area}"/>, Bengaluru
        <c:if test="${not empty s.nearby_college}"><br>Near <c:out value="${s.nearby_college}"/></c:if></p>
-    <c:if test="${not empty s.description}"><p><c:out value="${s.description}"/></p></c:if>
+    <c:if test="${not empty s.description}"><p class="desc"><c:out value="${s.description}"/></p></c:if>
     <c:if test="${not empty s.facilities}"><div class="chips"><c:forTokens items="${s.facilities}" delims="," var="f"><span class="chip"><c:out value="${f}"/></span></c:forTokens></div></c:if>
   </div>
   <aside class="card">
@@ -41,7 +41,7 @@
             <c:choose><c:when test="${r.sharing == 1}">Private Room</c:when><c:when test="${r.sharing == 2}">Two Students</c:when><c:otherwise>Three Students</c:otherwise></c:choose></h3>
           <p class="price">&#8377;<fmt:formatNumber value="${r.rent}"/> <small>per month</small></p>
           <p><b>Rooms available:</b> <c:out value="${r.rooms_available}"/></p>
-          <p><c:choose><c:when test="${not empty r.room_description}"><c:out value="${r.room_description}"/></c:when><c:otherwise>No room description provided.</c:otherwise></c:choose></p>
+          <p class="desc"><c:choose><c:when test="${not empty r.room_description}"><c:out value="${r.room_description}"/></c:when><c:otherwise>No room description provided.</c:otherwise></c:choose></p>
           <p class="dep">Security deposit:
             <c:choose>
               <c:when test="${empty r.deposit}">Not Provided</c:when>

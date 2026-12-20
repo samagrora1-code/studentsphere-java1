@@ -3,7 +3,7 @@
   if (!el || !window.L) return;
   var map = L.map('map').setView([12.925, 77.625], 12);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap contributors', maxZoom: 19
+    attribution: '\u00a9 OpenStreetMap contributors', maxZoom: 19
   }).addTo(map);
 
   var points = [];
@@ -25,7 +25,7 @@
 
   var msg = document.getElementById('msg');
   document.getElementById('locate').onclick = function () {
-    msg.textContent = 'Finding you…';
+    msg.textContent = 'Finding you\u2026';
     navigator.geolocation.getCurrentPosition(function (p) {
       lat.value = p.coords.latitude;
       lng.value = p.coords.longitude;

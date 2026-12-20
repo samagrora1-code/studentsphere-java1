@@ -3,11 +3,11 @@
     <c:forTokens items="${it.photo_ids}" delims="," var="pid" varStatus="st"><c:if test="${st.first}"><img class="thumb" loading="lazy" alt="" src="${ctx}/img?id=${pid}"></c:if></c:forTokens>
     <c:if test="${it.photo_count > 1}"><div class="minis"><c:forTokens items="${it.photo_ids}" delims="," var="pid"><img class="mini" loading="lazy" alt="Photo" src="${ctx}/img?id=${pid}"></c:forTokens></div></c:if>
   </c:if>
-  <small><c:out value="${it.type}"/> · <c:out value="${it.category}"/> · <c:out value="${it.cond}"/></small>
+  <small class="meta"><c:out value="${it.type}"/> <span class="sep" aria-hidden="true">|</span> <c:out value="${it.category}"/> <span class="sep" aria-hidden="true">|</span> <c:out value="${it.cond}"/></small>
   <h3><c:out value="${it.name}"/></h3>
   <p><c:choose>
     <c:when test="${it.price == 0}">Free</c:when>
-    <c:otherwise>₹<fmt:formatNumber value="${it.price}"/></c:otherwise>
+    <c:otherwise>&#8377;<fmt:formatNumber value="${it.price}"/></c:otherwise>
   </c:choose></p>
   <c:choose>
     <c:when test="${empty it.phone}"><small>Sample listing, no contact number</small></c:when>

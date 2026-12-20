@@ -46,7 +46,7 @@
         im.alt = 'Photo ' + (i + 1);
         var x = document.createElement('button');
         x.type = 'button';
-        x.textContent = '×';
+        x.textContent = '\u00d7';
         x.setAttribute('aria-label', 'Remove photo ' + (i + 1));
         x.onclick = function () { photos.splice(i, 1); render(); };
         wrap.appendChild(im);

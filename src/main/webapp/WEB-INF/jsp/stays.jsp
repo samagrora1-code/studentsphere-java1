@@ -10,7 +10,7 @@
   <input type="hidden" name="lng" id="lng" value="<c:out value='${param.lng}'/>">
   <button type="button" class="btn" id="locate">Use my current location</button>
   <input name="area" placeholder="Area, e.g. HSR" value="<c:out value='${param.area}'/>">
-  <input name="max" type="number" min="0" placeholder="Max rent ₹" value="<c:out value='${param.max}'/>">
+  <input name="max" type="number" min="0" placeholder="Max rent &#8377;" value="<c:out value='${param.max}'/>">
   <button class="btn alt">Search</button>
   <span id="msg" role="status"></span>
 </form>

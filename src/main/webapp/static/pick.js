@@ -5,7 +5,7 @@
   var msg = document.getElementById('pickmsg'), marker;
   var map = L.map('pickmap').setView([12.925, 77.625], 12);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap contributors', maxZoom: 19
+    attribution: '\u00a9 OpenStreetMap contributors', maxZoom: 19
   }).addTo(map);
 
   function setPoint(lat, lng, zoom) {
@@ -19,7 +19,7 @@
   if (latEl.value && lngEl.value) setPoint(Number(latEl.value), Number(lngEl.value), true);
 
   document.getElementById('here').onclick = function () {
-    msg.textContent = 'Finding you…';
+    msg.textContent = 'Finding you\u2026';
     navigator.geolocation.getCurrentPosition(function (p) {
       setPoint(p.coords.latitude, p.coords.longitude, true);
     }, function () {

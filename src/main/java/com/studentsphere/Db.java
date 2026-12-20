@@ -23,9 +23,12 @@ public final class Db {
     }
 
     private static Connection open() throws SQLException {
+        Properties props = new Properties();
+        props.setProperty("user", env("DB_USER", "root"));
+        props.setProperty("password", env("DB_PASS", ""));
+        props.setProperty("characterEncoding", "UTF-8"); // text is sent and read as UTF-8
         return DriverManager.getConnection(
-            env("DB_URL", "jdbc:mysql://localhost:3306/studentsphere?serverTimezone=UTC"),
-            env("DB_USER", "root"), env("DB_PASS", ""));
+            env("DB_URL", "jdbc:mysql://localhost:3306/studentsphere?serverTimezone=UTC"), props);
     }
 
     private static void bind(PreparedStatement st, Object[] params) throws SQLException {

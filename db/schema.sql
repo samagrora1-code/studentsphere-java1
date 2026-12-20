@@ -8,7 +8,7 @@ CREATE TABLE users (
   pass_hash VARCHAR(200) NOT NULL,
   is_admin INT NOT NULL DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE items (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -21,7 +21,7 @@ CREATE TABLE items (
   phone CHAR(10) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
-);
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE stays (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -41,7 +41,7 @@ CREATE TABLE stays (
   phone CHAR(10) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
-);
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE stay_rooms (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -54,7 +54,7 @@ CREATE TABLE stay_rooms (
   deposit_refundable VARCHAR(20) NULL,
   deposit_conditions VARCHAR(300) NULL,
   UNIQUE KEY uq_stay_sharing (stay_id, sharing)
-);
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE photos (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -64,7 +64,7 @@ CREATE TABLE photos (
   data MEDIUMBLOB NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   INDEX idx_owner (owner_type, owner_id)
-);
+) DEFAULT CHARSET=utf8mb4;
 
 -- Sample data (coordinates are approximate)
 INSERT INTO items (name, category, item_type, item_condition, price) VALUES
