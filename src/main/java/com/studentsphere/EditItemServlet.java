@@ -58,8 +58,9 @@ public class EditItemServlet extends HttpServlet {
             showForm(req, res, item, ItemForm.echo(req));
             return;
         }
-        Db.update("UPDATE items SET name = ?, category = ?, item_type = ?, item_condition = ?, price = ?, phone = ?, description = ? WHERE id = ?",
-                  f.name, f.category, f.type, f.cond, f.price, f.phone, f.description.isEmpty() ? null : f.description, id);
+        Db.update("UPDATE items SET name = ?, category = ?, item_type = ?, item_condition = ?, price = ?, phone = ?, description = ?, area = ?, lat = ?, lng = ? WHERE id = ?",
+                  f.name, f.category, f.type, f.cond, f.price, f.phone, f.description.isEmpty() ? null : f.description,
+                  f.area.isEmpty() ? null : f.area, f.lat, f.lng, id);
         for (Long r : remove) Db.update("DELETE FROM photos WHERE id = ? AND owner_type = 'item' AND owner_id = ?", r, id);
         Images.save("item", id, f.images, Images.nextPos("item", id));
         res.sendRedirect(req.getContextPath() + "/items");

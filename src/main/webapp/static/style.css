@@ -203,3 +203,11 @@ textarea,input,select{max-width:100%}
   .frow.actions .btn{flex:1 1 auto}
   .frow input#manual{max-width:none}
 }
+
+/* Resource details and item location */
+#imap{height:320px;border-radius:var(--r);margin:12px 0;border:1px solid var(--line)}
+.itemview{max-width:760px}
+.itemview:hover{transform:none}
+.itemview .thumb.big{height:320px}
+.itemview .price{font-size:1.4rem;font-weight:700;color:var(--navy)}
+.loc{display:flex;align-items:center;gap:6px;color:var(--muted);margin:.3em 0}

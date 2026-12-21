@@ -6,7 +6,7 @@ import java.util.*;
 /** Small JDBC helper. Rows come back as maps so JSP can read ${row.column}. */
 public final class Db {
     public static final String ITEMS =
-        "SELECT id, user_id, name, category, item_type AS type, item_condition AS cond, price, phone, description, "
+        "SELECT id, user_id, name, category, item_type AS type, item_condition AS cond, price, phone, description, area, lat, lng, "
         + "(SELECT COUNT(*) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_count, "
         + "(SELECT CAST(GROUP_CONCAT(p.id ORDER BY p.pos) AS CHAR) FROM photos p WHERE p.owner_type = 'item' AND p.owner_id = items.id) AS photo_ids "
         + "FROM items";

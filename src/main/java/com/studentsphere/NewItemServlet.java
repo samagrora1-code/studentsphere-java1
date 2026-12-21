@@ -26,9 +26,10 @@ public class NewItemServlet extends HttpServlet {
             Web.view(req, res, "item-new");
             return;
         }
-        long id = Db.insert("INSERT INTO items (user_id, name, category, item_type, item_condition, price, phone, description) VALUES (?,?,?,?,?,?,?,?)",
+        long id = Db.insert("INSERT INTO items (user_id, name, category, item_type, item_condition, price, phone, description, area, lat, lng) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                             user.get("id"), f.name, f.category, f.type, f.cond, f.price, f.phone,
-                            f.description.isEmpty() ? null : f.description);
+                            f.description.isEmpty() ? null : f.description,
+                            f.area.isEmpty() ? null : f.area, f.lat, f.lng);
         Images.save("item", id, f.images);
         res.sendRedirect(req.getContextPath() + "/items");
     }

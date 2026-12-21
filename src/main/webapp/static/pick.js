@@ -36,7 +36,14 @@
       msg.textContent = 'Location unavailable. Click the map instead.';
     });
   };
-  document.getElementById('pgform').addEventListener('submit', function (e) {
+  var clear = document.getElementById('clearpin');
+  if (clear) clear.onclick = function () {
+    latEl.value = ''; lngEl.value = '';
+    if (marker) { map.removeLayer(marker); marker = null; }
+    msg.textContent = 'Location cleared. Click the map to mark it again.';
+  };
+  var pg = document.getElementById('pgform');   // only the PG form requires a location
+  if (pg) pg.addEventListener('submit', function (e) {
     if (!latEl.value) { e.preventDefault(); msg.textContent = 'Click the map to mark the PG location first.'; el.scrollIntoView(); }
   });
 })();

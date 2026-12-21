@@ -1,15 +1,17 @@
 <div class="card">
   <c:if test="${not empty it.photo_ids}">
-    <c:forTokens items="${it.photo_ids}" delims="," var="pid" varStatus="st"><c:if test="${st.first}"><img class="thumb" loading="lazy" alt="" src="${ctx}/img?id=${pid}"></c:if></c:forTokens>
+    <c:forTokens items="${it.photo_ids}" delims="," var="pid" varStatus="st"><c:if test="${st.first}"><a href="${ctx}/items/view?id=${it.id}"><img class="thumb" loading="lazy" alt="" src="${ctx}/img?id=${pid}"></a></c:if></c:forTokens>
     <c:if test="${it.photo_count > 1}"><div class="minis"><c:forTokens items="${it.photo_ids}" delims="," var="pid"><img class="mini" loading="lazy" alt="Photo" src="${ctx}/img?id=${pid}"></c:forTokens></div></c:if>
   </c:if>
   <small class="meta"><c:out value="${it.type}"/> <span class="sep" aria-hidden="true">|</span> <c:out value="${it.category}"/> <span class="sep" aria-hidden="true">|</span> <c:out value="${it.cond}"/></small>
   <h3><c:out value="${it.name}"/></h3>
   <c:if test="${not empty it.description}"><p class="desc clamp3"><c:out value="${it.description}"/></p></c:if>
+  <c:if test="${not empty it.area or (not empty it.lat and not empty it.lng)}"><p class="loc"><i data-lucide="map-pin"></i> <c:out value="${empty it.area ? 'Location on map' : it.area}"/></p></c:if>
   <p><c:choose>
     <c:when test="${it.price == 0}">Free</c:when>
     <c:otherwise>&#8377;<fmt:formatNumber value="${it.price}"/></c:otherwise>
   </c:choose></p>
+  <p><a class="btn" href="${ctx}/items/view?id=${it.id}"><i data-lucide="eye"></i>View Details</a></p>
   <c:choose>
     <c:when test="${empty it.phone}"><small>Sample listing, no contact number</small></c:when>
     <c:when test="${not empty user}">
